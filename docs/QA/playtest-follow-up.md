@@ -11,3 +11,11 @@ The November playtest workbook records a participant who found movement felt off
 ## Baseline for comparison
 
 The original 15 November Galaxy S23 Ultra capture contains 2,000 frames. Mean frame time was 33.318 ms, p99 was 34.243 ms, and mean garbage allocation was 390.03 bytes per frame. The revised HUD only formats the elapsed timer on a new second and the level label on a level change. To measure the effect, repeat the same encounter on the same handset and profile with the same build and capture settings. Physical follow-up testing and a second-device check are pending.
+
+## Playtest build and verification
+
+The 1 December playtest uses package com.jer.rogue.playtest, version 0.5.0, code 5, ARM64, minimum API 26 and target API 36. APK inspection confirmed the debuggable flag is absent. Android signature verification passed with the local Android Debug certificate. The final student release still needs the release keystore.
+
+SHA-256: 153966e42895a74ed7adb7dd1850290df84aeef366afdb84ee25f6981c88ebff
+
+Unity opened the menu and game scenes and checked the About content, dismiss button and upgrade notice. The playtest includes pooled Magic Bolt projectiles, asynchronous arena loading, persistent sigils and health bonuses, and landscape rotation in both directions. The original November video predates these changes.

@@ -57,3 +57,6 @@ The aggregate timings come from the original Unity capture in `ProfilerCaptures/
 **Side effects / verification:** Enemy damage, XP collection, upgrades, victory/defeat and the UI should be checked in the final APK. A repeatable before/after profiling comparison is still required.
 
 **Measurement limitation:** Selected-frame values are not averages or peaks. The missing measurements must be collected separately before they can be reported as completed evidence.
+## Controlled HUD comparison
+
+A Unity 6000.6.0f1 Editor benchmark compared the original HUD from commit 4c66fc1 with the revised HUD in the Game scene. It called the level, bars and elapsed-time updates 3,600 times at simulated 30 Hz, with the player level held constant. Across nine alternating trials, the median cumulative time inside those methods was 6.0274 ms for the original implementation and 1.1346 ms for the revision. The benchmark excludes rendering, input, the rest of the game and the cost of advancing the test clock. A matched physical-phone capture is still pending.

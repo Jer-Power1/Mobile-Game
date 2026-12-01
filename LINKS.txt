@@ -1,11 +1,13 @@
+Arcane Survivor
 
-Arcane Survivor — CA2
-
-GitHub Repository:
+Current project
 https://github.com/Jer-Power1/Mobile-Game
 
-Release Tag:
-v0.5.0-CA2
+Corrected CA2 documentation
+https://github.com/Jer-Power1/Mobile-Game/tree/main/docs/CA2
 
-Release URL:
-https://github.com/Jer-Power1/Mobile-Game/releases/tag/v0.5.0-CA2
+Original CA2 source tag (graded snapshot)
+https://github.com/Jer-Power1/Mobile-Game/tree/v0.5.0-CA2
+
+Original CA2 playthrough
+https://github.com/Jer-Power1/Mobile-Game/blob/main/Video/V0.5.0_Playtest.mp4

@@ -13,6 +13,8 @@
 4. Survive until the three-minute countdown ends to reach **Victory**, or lose all health to reach **Game Over**.
 5. Use **Pause / Resume** during a run. After a run, use **Play Again** or **Main Menu**, as available.
 
+Each completed minute earns one sigil, and victory earns two more. Every three lifetime sigils grant five additional starting HP, up to 15. The outcome screen shows earned sigils. The next run reads the saved ward bonus.
+
 The weapons and progression systems include **Magic Bolt**, **Arcane Orbit**, **Magic Nova**, and passive upgrades such as Might, Haste, and Swift Boots. The knight and demons use animated sprites. Enemy AI combines chasing and separation, while the spawner limits active enemies and increases pressure in stages to reduce overcrowding.
 
 ## Development environment and Android targets
@@ -85,7 +87,7 @@ CA1 background documents are kept in `docs/CA1/`, including the original install
 
 ## Known issues and current verification status
 
-See **[KnownIssues.md](KnownIssues.md)** for the full issue list, severity, workarounds and outstanding verification. In particular, enemy/projectile instantiation is not yet pooled, exact mid-run restoration is out of scope, and the Android lifecycle/performance evidence must be verified on device. A visually spinning Arcane Orbit sawblade may also need additional polish.
+See **[KnownIssues.md](KnownIssues.md)** for the full issue list, severity, workarounds and outstanding verification. In particular, Magic Bolt projectiles use a bounded pool; enemies and XP gems still use instantiation, exact mid-run restoration is out of scope, and the Android lifecycle/performance evidence must be verified on device. A visually spinning Arcane Orbit sawblade may also need additional polish.
 
 ## AI assistance and attribution
 

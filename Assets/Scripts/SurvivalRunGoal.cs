@@ -18,6 +18,11 @@ public class SurvivalRunGoal : MonoBehaviour
     [SerializeField] private TMP_Text winStatsText;
     [SerializeField] private TMP_Text gameOverStatsText;
 
+    private const string SigilKey = "ArcaneSurvivor_Sigils";
+    public static int Sigils => Mathf.Max(0, PlayerPrefs.GetInt(SigilKey, 0));
+    public static int WardBonus => Mathf.Min(3, Sigils / 3) * 5;
+    private int earnedSigils;
+
     private const string BestTimeKey =
         "ArcaneSurvivor_BestTime";
 
@@ -178,6 +183,8 @@ public class SurvivalRunGoal : MonoBehaviour
     private void SaveRunResult(bool won)
     {
         UpdateBestTime();
+        earnedSigils = Mathf.FloorToInt(elapsedTime / 60f) + (won ? 2 : 0);
+        PlayerPrefs.SetInt(SigilKey, Sigils + earnedSigils);
 
         PlayerPrefs.SetInt(
             TotalVictoriesKey,
@@ -253,7 +260,8 @@ public class SurvivalRunGoal : MonoBehaviour
         string statistics =
             $"Best Time: {minutes:00}:{remainingSeconds:00}\n" +
             $"Runs Played: {totalRuns}\n" +
-            $"Victories: {totalVictories}";
+            $"Victories: {totalVictories}   Sigils: {Sigils} (+{earnedSigils})\n" +
+            $"Next run ward: +{WardBonus} HP";
 
         if (winStatsText != null)
         {

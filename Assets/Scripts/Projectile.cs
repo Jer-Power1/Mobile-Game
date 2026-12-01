@@ -14,7 +14,10 @@ public class Projectile : MonoBehaviour
     private int damage;
     private bool isSetup;
 
-    public void Setup(Vector2 newDirection, int newDamage)
+    private float remainingLifetime;
+    private UnityEngine.Pool.IObjectPool<Projectile> pool;
+
+    public void Setup(Vector2 newDirection, int newDamage, UnityEngine.Pool.IObjectPool<Projectile> owner = null)
     {
         if (newDirection.sqrMagnitude < 0.0001f)
         {
@@ -23,6 +26,8 @@ public class Projectile : MonoBehaviour
 
         direction = newDirection.normalized;
         damage = newDamage;
+        pool = owner;
+        remainingLifetime = lifetime;
         isSetup = true;
 
         // The blue lightning sprite points right by default.
@@ -39,15 +44,25 @@ public class Projectile : MonoBehaviour
         );
     }
 
-    private void Start()
+    private void Retire()
     {
-        Destroy(gameObject, lifetime);
+        if (!isSetup) return;
+        isSetup = false;
+        if (pool != null) pool.Release(this);
+        else Destroy(gameObject);
     }
 
     private void Update()
     {
         if (!isSetup)
             return;
+
+        remainingLifetime -= Time.deltaTime;
+        if (remainingLifetime <= 0f)
+        {
+            Retire();
+            return;
+        }
 
         // Move in WORLD space, so rotating the sprite
         // does not change the movement direction.
@@ -62,10 +77,10 @@ public class Projectile : MonoBehaviour
         EnemyHealth enemy =
             other.GetComponent<EnemyHealth>();
 
-        if (enemy == null)
+        if (!isSetup || enemy == null)
             return;
 
         enemy.TakeDamage(damage);
-        Destroy(gameObject);
+        Retire();
     }
 }

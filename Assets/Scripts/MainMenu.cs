@@ -1,4 +1,4 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -14,10 +14,24 @@ public class MainMenu : MonoBehaviour
         versionLabel.text = $"Version {Application.version}";
     }
 
-    public void PlayGame()
+    private bool loading;
+
+    public async void PlayGame()
     {
+        if (loading) return;
+        loading = true;
+        versionLabel.text = "Entering the arena...";
         Time.timeScale = 1f;
-        SceneManager.LoadScene("Game");
+        try
+        {
+            await SceneManager.LoadSceneAsync("Game");
+        }
+        catch (System.Exception error)
+        {
+            loading = false;
+            versionLabel.text = "Arena unavailable. Try again.";
+            Debug.LogException(error);
+        }
     }
 
     public void ShowCredits()
@@ -52,6 +66,8 @@ public class MainMenu : MonoBehaviour
         info.text = "<b>Arcane Survivor</b>\nBy Jerry Power\n\n" +
             "Survive the arena for three minutes. Drag on the left to move.\n" +
             "Your staff fires automatically. Collect blue gems to choose upgrades.\n\n" +
+            $"One sigil per minute survived, two more for victory. Every three sigils add 5 starting HP, up to 15.\n" +
+            $"Sigils: {SurvivalRunGoal.Sigils}   Ward: +{SurvivalRunGoal.WardBonus} HP\n\n" +
             $"Version {Application.version}  •  Unity {Application.unityVersion}\n" +
             $"{Application.identifier}\n\nTap to return";
     }

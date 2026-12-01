@@ -21,6 +21,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void Awake()
     {
+        maxHealth += SurvivalRunGoal.WardBonus;
         currentHealth = maxHealth;
     }
 

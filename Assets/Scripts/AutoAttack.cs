@@ -8,6 +8,7 @@ public class AutoAttack : MonoBehaviour
     [SerializeField] private float baseAttackInterval = 1f;
     [SerializeField] private float attackRange = 8f;
 
+    private UnityEngine.Pool.ObjectPool<Projectile> boltPool;
     private PlayerStats stats;
     private float timer;
 
@@ -19,6 +20,10 @@ public class AutoAttack : MonoBehaviour
     private void Awake()
     {
         stats = GetComponent<PlayerStats>();
+        boltPool = new UnityEngine.Pool.ObjectPool<Projectile>(
+            () => Instantiate(projectilePrefab).GetComponent<Projectile>(),
+            actionOnRelease: bolt => bolt.gameObject.SetActive(false),
+            actionOnDestroy: bolt => Destroy(bolt.gameObject), maxSize: 32);
     }
 
     private void Update()
@@ -55,11 +60,9 @@ public class AutoAttack : MonoBehaviour
         Vector2 direction =
             (target.transform.position - transform.position).normalized;
 
-        GameObject projectile = Instantiate(
-            projectilePrefab,
-            transform.position,
-            Quaternion.identity
-        );
+        Projectile bolt = boltPool.Get();
+        bolt.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
+        bolt.gameObject.SetActive(true);
 
         // Magic Bolt gains +1 base damage per weapon level
         int weaponDamage =
@@ -73,13 +76,7 @@ public class AutoAttack : MonoBehaviour
             )
         );
 
-        Projectile projectileScript =
-            projectile.GetComponent<Projectile>();
-
-        if (projectileScript != null)
-        {
-            projectileScript.Setup(direction, finalDamage);
-        }
+        bolt.Setup(direction, finalDamage, boltPool);
     }
 
     private GameObject FindClosestEnemy()

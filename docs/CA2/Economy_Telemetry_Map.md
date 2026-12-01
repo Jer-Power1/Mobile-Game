@@ -20,3 +20,7 @@ Defeat demons → collect XP gems → earn XP → reach the level-up threshold �
 Events are emitted with `Debug.Log` using the `[telemetry]` prefix. The `Telemetry` component listens for these messages and optionally appends them to `telemetry.log` in `Application.persistentDataPath`. No external analytics SDK or network connection is used. Check the Unity Console to verify that a run produces `session_start` and `level_start`, a collected XP threshold produces `level_up`, selecting a card produces `upgrade_purchased`, and the run ends with either `level_complete` or `level_fail`.
 
 **Testing status:** Event wiring is based on the current scripts. Actual event output and on-device log persistence still need to be verified; do not report these as tested until they have been observed.
+
+## Post-assessment progression revision
+
+XP and selected weapons still reset at the start of each run. Completed minutes and victories now earn persistent sigils, which grant a starting-health ward every three sigils, capped at three ward ranks. A three-minute victory earns five sigils. An interrupted run awards none. This revision was added after the graded CA2 submission.

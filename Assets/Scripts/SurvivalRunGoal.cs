@@ -341,7 +341,7 @@ public class SurvivalRunGoal : MonoBehaviour
         var hp = FindAnyObjectByType<PlayerHealth>();
         var xp = hp.GetComponent<PlayerXP>();
         var data = new ArenaCheckpoint {
-            seconds = elapsedTime, position = hp.transform.position, health = hp.CurrentHealth,
+            seconds = elapsedTime, position = hp.transform.position, health = hp.CurrentHealth, protection = hp.ProtectionRemaining,
             level = xp.Level, xp = xp.CurrentXP, nextXP = xp.XPToNextLevel, collected = xp.TotalXPCollected,
             mana = hp.GetComponent<MagicNova>().Mana, ranks = FindAnyObjectByType<UpgradeManager>().CaptureRanks()
         };
@@ -355,7 +355,7 @@ public class SurvivalRunGoal : MonoBehaviour
         elapsedTime = data.seconds;
         var hp = FindAnyObjectByType<PlayerHealth>();
         hp.GetComponent<Rigidbody2D>().position = data.position;
-        hp.RestoreHealth(data.health);
+        hp.RestoreHealth(data.health, data.protection);
         hp.GetComponent<PlayerXP>().Restore(data);
         hp.GetComponent<MagicNova>().RestoreMana(data.mana);
         FindAnyObjectByType<UpgradeManager>().RestoreRanks(data.ranks);

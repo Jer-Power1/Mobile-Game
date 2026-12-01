@@ -6,7 +6,7 @@ public class ArenaCheckpoint
 {
     private const string Key = "ArcaneSurvivor_Run_v1";
     public int version = 1;
-    public float seconds, mana, spawnTimer, difficultyTimer, interval;
+    public float seconds, mana, protection, spawnTimer, difficultyTimer, interval;
     public Vector2 position;
     public int health, level, xp, nextXP, collected;
     public int[] ranks;

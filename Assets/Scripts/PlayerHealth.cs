@@ -105,5 +105,11 @@ public class PlayerHealth : MonoBehaviour
             );
         }
     }
-    public void RestoreHealth(int value) => currentHealth = Mathf.Clamp(value, 1, maxHealth);
+    public float ProtectionRemaining => invincibilityTimer;
+
+    public void RestoreHealth(int value, float protection)
+    {
+        currentHealth = Mathf.Clamp(value, 1, maxHealth);
+        invincibilityTimer = Mathf.Clamp(protection, 0f, invincibilityTime);
+    }
 }

@@ -1,6 +1,6 @@
 # Arcane Survivor — Known Issues and Verification Log (CA2)
 
-**Version:** CA2 candidate (confirm the exact APK version/build before submission)  
+**Version:** Archived CA2 playtest APK reports 0.1.0, code 1. Current source settings specify 0.5.0, code 5.
 **Engine:** Unity 6000.6.0f1  
 **Platform:** Android  
 **Updated:** 15 November 2026
@@ -12,7 +12,7 @@ This file distinguishes **known limitations** from **tests that still need verif
 | ID | Severity | Item | Reproduction / impact | Current action |
 | --- | --- | --- | --- | --- |
 | KI-01 | Medium | Old CA1 APK cannot be upgraded using the new signing certificate | Installing a differently signed APK over an existing app with the same package name can produce `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. | Back up any needed local data, uninstall the older app, then install the newly signed CA2 APK. Retain the new keystore for subsequent builds. |
-| KI-02 | Low | Arcane Orbit sawblade rotation may not visually animate as intended | The orbit weapon was usable, but a separate spinning sawblade visual had not been confirmed working during the earlier art pass. | Visual-polish task; verify current build before submission and remove this entry if fixed. |
+| KI-02 | Low | Arcane Orbit sawblade rotation may not visually animate as intended | The orbit weapon was usable, but a separate spinning sawblade visual had not been confirmed working during the earlier art pass. | Source now rotates the blade independently around its axis. Visual confirmation on Android is pending. |
 | KI-03 | Medium | Enemy and XP gem spawning uses `Instantiate` / `Destroy` rather than pooling | During combat, spawned/destroyed GameObjects may contribute to allocation spikes. The active-enemy cap limits crowding but does not replace pooling. | Profile on device and prioritise measured improvements; note as technical debt until pooling is implemented. |
 | KI-04 | Low | Unfinished run is not restored to its exact state | Saving retains summary statistics, not character position, enemy positions, active upgrades or remaining time. | Deliberate scope limit for a short three-minute run; confirm retained statistics survive relaunch. |
 

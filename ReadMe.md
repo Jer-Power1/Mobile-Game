@@ -30,7 +30,7 @@ The weapons and progression systems include **Magic Bolt**, **Arcane Orbit**, **
 | Package name | `com.jer.rogue` |
 | Original test device | Samsung Galaxy S23 Ultra |
 
-**Before the CA2 release:** verify the current Version, Bundle Version Code, Minimum API Level, target API and Android graphics settings in Unity Player Settings. The earlier CA1 build used version `0.1.0`, version code `1`, and minimum Android API 26; these historical values must not be mistaken for the final CA2 build settings.
+**Build identity.** The current project settings specify version 0.5.0 and Android version code 5. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The newer gameplay changes require a fresh build.
 
 ## Build a release APK
 

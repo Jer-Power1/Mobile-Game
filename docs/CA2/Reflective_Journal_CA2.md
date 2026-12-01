@@ -3,16 +3,16 @@
 **Module:** Mobile Game Development (A12581)  
 **Project:** Arcane Survivor  
 **Engine/platform:** Unity 6.6 / Android  
-**Student:** [Insert student name or number]  
-**Submission date:** 15 November 2026
+**Student:** Jer Power  
+**Journal date:** 15 November 2026
 
 ## Weekly development record (Weeks 5–9)
 
 - **Week 5 — Playable foundation:** I developed the basic arena-survival flow: the knight moves around a top-down arena, enemies chase it, automatic attacks damage enemies and a run can end in defeat. The main learning was that a collection of working scripts is not yet a complete playable experience. The weekly lab emphasised a start-to-finish vertical slice and responsive feedback (SETU, 2026a).
 - **Week 6 — Progression and rewards:** I connected enemy defeats to XP gem drops and player experience. Collecting enough XP opens a choice of upgrades affecting weapons or passive abilities. I chose XP-based progression because it directly rewards the core combat loop without adding a separate shop or real-money economy. The Week 6 labs framed the importance of a visible earn-and-upgrade cycle and local telemetry (SETU, 2026b).
-- **Week 7 — Controls and combat feel:** I worked on character and enemy animations, directional projectile visuals and mobile-friendly control. I also tested how UI panels interacted with the floating joystick. [Confirm which of these changes took place in Week 7; correct the week if needed.]
-- **Week 8 — Device-oriented polish:** I revised the arena presentation and interface, including the grass background, HUD and menus. The priority shifted towards making the game readable and operable on a phone rather than merely playable in the Editor. [Add any genuine APK/device tests or peer feedback from this week, if available.]
-- **Week 9 — Complete run and balancing:** I added a timed survival victory condition, a victory panel with replay/menu choices, progressively tighter enemy spawning and separation steering to reduce crowding. I also added local telemetry hooks and began implementing persistent run statistics. [Confirm the dates and final test status of these changes.]
+- **Controls and combat feel:** I worked on character and enemy animations, directional projectile visuals and mobile-friendly control. I also tested how UI panels interacted with the floating joystick.
+- **Device-oriented polish:** I revised the arena presentation and interface, including the grass background, HUD and menus. The priority shifted towards making the game readable and operable on a phone rather than merely playable in the Editor.
+- **Complete run and balancing:** I added a timed survival victory condition, a victory panel with replay/menu choices, progressively tighter enemy spawning and separation steering to reduce crowding. I also added local telemetry hooks and began implementing persistent run statistics.
 
 ## Description — What I built and why
 
@@ -36,9 +36,9 @@ I also learned that mobile interaction must be tested as a whole system. The joy
 
 The progression loop uses XP rather than currency. Each gem adds experience; a level-up subtracts the required amount, carries any remainder forward and increases the next threshold. The upgrade choice then changes the player's weapons or statistics. To make this observable, I added local telemetry events for session start, run start, level-up, upgrade selection and win/loss. The `upgrade_purchased` name follows the lab vocabulary, but the event represents a free XP-based selection, not a monetary purchase. File logging and the full sequence of events still need explicit verification in a complete test run.
 
-I began a lightweight save system with `PlayerPrefs` for best survival time, total attempts, victories and last result. I deliberately avoided saving every moving enemy and projectile because each run lasts only three minutes, and restoring an exact mid-combat state would add complexity and risks. The correct claim for submission is persistent run statistics, not mid-run resume. [Add the result of an actual Editor restart and Android relaunch test here.]
+I began a lightweight save system with `PlayerPrefs` for best survival time, total attempts, victories and last result. I deliberately avoided saving every moving enemy and projectile because each run lasts only three minutes, and restoring an exact mid-combat state would add complexity and risks. The correct claim for submission is persistent run statistics, not mid-run resume. Persistence across restart still requires a recorded relaunch test.
 
-**Performance evidence to insert after device testing:** On [device / Android version], the busy-scene average frame time was **[___ ms]**, the 99th percentile was **[___ ms]**, CPU/GPU times were **[___ / ___ ms]**, GC allocations were **[___ B/frame]**, peak memory was **[___ MB]**, and draw calls were **[___]**. A ten-minute test changed battery temperature from **[___°C]** to **[___°C]**, with **[throttling observation]**. The bottleneck was **[specific observed cause]**; changing **[specific fix]** changed **[metric]** from **[before]** to **[after]**. I also checked for side effects: **[enemy behaviour / visuals / controls]**. Do not replace this paragraph with estimates: the Week 9 rubric explicitly asks for measured before-and-after evidence (SETU, 2026c).
+**Device profiling.** The 15 November Android capture on a Galaxy S23 Ultra recorded a 33.73 ms frame, including 28.11 ms waiting for the frame target. Unity reported 389.7 MB used at that point. Across the 2,000 recorded frames, the mean was 33.318 ms and the 99th percentile was 34.243 ms. A matched comparison and a ten-minute thermal test are still outstanding.
 
 ## Action — What I would do next
 

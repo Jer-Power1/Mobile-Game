@@ -12,7 +12,7 @@
 | Processor / SoC | Snapdragon 8 Gen 2 for Galaxy (model specification; not verified on device) |
 | RAM | Not yet verified for this handset |
 | Battery health estimate | Not yet measured |
-| APK version | 0.5.0 (release APK filename; installed version to verify) |
+| APK version | Playtest APK filename 0.5.0; packaged Android version 0.1.0, code 1, debuggable. Installed capture version unverified. |
 | APK size | 66,360 KB (approximately 64.8 MiB) |
 | Screen resolution / render scale | Landscape; exact values not yet recorded |
 
@@ -21,17 +21,19 @@
 | Metric | Result |
 |---|---|
 | Selected frame time | **33.73 ms (~29.6 FPS)** |
-| Average frame time | Not yet calculated |
-| 99th-percentile frame time | Not yet calculated |
+| Average frame time | **33.318 ms**, 2,000 frames |
+| 99th-percentile frame time | **34.243 ms**, nearest-rank percentile |
 | CPU frame time | 33.73 ms, selected frame including waits |
 | GPU frame time | Not reported by Profiler |
 | WaitForTargetFPS | 28.11 ms, selected frame |
-| GC allocations/frame | Not yet measured |
+| GC allocations/frame | 390.03 bytes mean; 111,209 bytes maximum |
 | Unity total used memory | **389.7 MB**, selected frame |
 | Texture memory | **132.0 MB**, selected frame |
-| Peak memory | Not yet measured |
-| Draw calls/batches | Not yet measured |
+| Peak memory | 411,773,574 bytes (392.70 MiB), Unity Total Used Memory across this capture |
+| Draw calls/batches | Both counters returned zero throughout the capture; rendering workload remains unverified |
 | Cold-start time | Not yet measured |
+
+The aggregate timings come from the original Unity capture in `ProfilerCaptures/Mobile Game_2026-11-15_20-34-04.data`. Unity's Profiler API returned 2,000 positive frame durations from thread index 0. The mean is the arithmetic average. The 99th percentile is the 1,980th value in ascending order. These figures describe the recorded interval.
 
 ## Thermal Test
 

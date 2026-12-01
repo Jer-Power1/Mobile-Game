@@ -32,7 +32,7 @@ The weapons and progression systems include **Magic Bolt**, **Arcane Orbit**, **
 | Package name | `com.jer.rogue` |
 | Original test device | Samsung Galaxy S23 Ultra |
 
-**Build identity.** The current project settings specify version 0.5.0 and Android version code 5. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The newer gameplay changes require a fresh build.
+**Build identity.** The current project settings specify version 0.5.0 and Android version code 5. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
 
 ## Build a release APK
 

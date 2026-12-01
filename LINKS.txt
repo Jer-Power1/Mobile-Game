@@ -11,3 +11,6 @@ https://github.com/Jer-Power1/Mobile-Game/tree/v0.5.0-CA2
 
 Original CA2 playthrough
 https://github.com/Jer-Power1/Mobile-Game/blob/main/Video/V0.5.0_Playtest.mp4
+
+Corrected CA2 evidence ZIP and Android playtest APK
+https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01

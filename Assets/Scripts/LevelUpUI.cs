@@ -21,6 +21,7 @@ public class LevelUpUI : MonoBehaviour
     [SerializeField] private TMP_Text choice2Text;
     [SerializeField] private TMP_Text choice3Text;
 
+    [SerializeField] private Sprite[] upgradeIcons;
     private List<UpgradeManager.Upgrade> currentChoices =
         new List<UpgradeManager.Upgrade>();
 
@@ -91,6 +92,8 @@ public class LevelUpUI : MonoBehaviour
             currentChoices[index];
 
         buttonText.text = GetUpgradeText(upgrade);
+        var icon = button.transform.Find("Artwork");
+        if (icon != null) icon.GetComponent<Image>().sprite = upgradeIcons[upgradeManager.IconIndex(upgrade)];
     }
 
     private string GetUpgradeText(

@@ -7,11 +7,13 @@ using UnityEngine.UI;
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private TMP_Text versionLabel;
+    [SerializeField] private TMP_Text playLabel;
     private GameObject aboutPanel;
 
     private void Start()
     {
         versionLabel.text = $"Version {Application.version}";
+        if (playLabel != null) playLabel.text = ArenaCheckpoint.Read() == null ? "Begin run" : "Continue run";
     }
 
     private bool loading;
@@ -65,7 +67,7 @@ public class MainMenu : MonoBehaviour
         info.color = Color.white;
         info.text = "<b>Arcane Survivor</b>\nBy Jerry Power\n\n" +
             "Survive the arena for three minutes. Drag on the left to move.\n" +
-            "Your staff fires automatically. Collect blue gems to choose upgrades.\n\n" +
+            "Your staff fires automatically. Collect blue gems to choose upgrades.\nCast pulse when your mana is full to strike nearby demons.\n\n" +
             $"One sigil per minute survived, two more for victory. Every three sigils add 5 starting HP, up to 15.\n" +
             $"Sigils: {SurvivalRunGoal.Sigils}   Ward: +{SurvivalRunGoal.WardBonus} HP\n\n" +
             $"Version {Application.version}  •  Unity {Application.unityVersion}\n" +

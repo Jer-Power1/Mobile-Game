@@ -5,6 +5,8 @@ public class SceneController : MonoBehaviour
 {
     public void RestartGame()
     {
+        ArenaCheckpoint.Clear();
+        PlayerPrefs.Save();
         Time.timeScale = 1f;
 
         SceneManager.LoadScene(

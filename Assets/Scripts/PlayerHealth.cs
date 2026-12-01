@@ -105,4 +105,5 @@ public class PlayerHealth : MonoBehaviour
             );
         }
     }
+    public void RestoreHealth(int value) => currentHealth = Mathf.Clamp(value, 1, maxHealth);
 }

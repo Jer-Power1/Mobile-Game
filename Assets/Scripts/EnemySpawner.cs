@@ -167,4 +167,32 @@ public class EnemySpawner : MonoBehaviour
             $"Spawn interval: {currentSpawnInterval:F1}s"
         );
     }
+
+    public void Capture(ArenaCheckpoint data)
+    {
+        data.spawnTimer = spawnTimer;
+        data.difficultyTimer = difficultyTimer;
+        data.interval = currentSpawnInterval;
+        var active = FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None);
+        data.enemies = System.Array.ConvertAll(active, enemy =>
+            new ArenaCheckpoint.EnemyState {position = enemy.transform.position, health = enemy.RemainingHealth});
+        data.enemies = System.Array.FindAll(data.enemies, enemy => enemy.health > 0);
+        data.gems = System.Array.ConvertAll(FindObjectsByType<XPGem>(FindObjectsSortMode.None),
+            gem => (Vector2)gem.transform.position);
+    }
+
+    public void Restore(ArenaCheckpoint data)
+    {
+        elapsedTime = data.seconds;
+        spawnTimer = data.spawnTimer;
+        difficultyTimer = data.difficultyTimer;
+        currentSpawnInterval = data.interval;
+        UpdateDifficultyStage();
+        foreach (var enemy in data.enemies)
+            Instantiate(enemyPrefab, enemy.position, Quaternion.identity).GetComponent<EnemyHealth>().RestoreHealth(enemy.health);
+        var gemPrefab = enemyPrefab.GetComponent<EnemyHealth>().GemPrefab;
+        foreach (var position in data.gems)
+            Instantiate(gemPrefab, position, Quaternion.identity);
+    }
+
 }

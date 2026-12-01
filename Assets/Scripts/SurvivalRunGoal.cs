@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 
+[DefaultExecutionOrder(100)]
 public class SurvivalRunGoal : MonoBehaviour
 {
     [Header("Run Settings")]
@@ -63,7 +64,11 @@ public class SurvivalRunGoal : MonoBehaviour
         elapsedTime = 0f;
         runFinished = false;
 
-        totalRuns++;
+        var checkpoint = ArenaCheckpoint.Read();
+        if (checkpoint == null)
+            totalRuns++;
+        else
+            RestoreCheckpoint(checkpoint);
 
         PlayerPrefs.SetInt(TotalRunsKey, totalRuns);
         PlayerPrefs.Save();
@@ -119,6 +124,7 @@ public class SurvivalRunGoal : MonoBehaviour
             return;
 
         runFinished = true;
+        ArenaCheckpoint.Clear();
 
         if (won)
         {
@@ -302,6 +308,8 @@ public class SurvivalRunGoal : MonoBehaviour
 
     public void RestartRun()
     {
+        ArenaCheckpoint.Clear();
+        PlayerPrefs.Save();
         Time.timeScale = 1f;
 
         SceneManager.LoadScene(
@@ -326,4 +334,33 @@ public class SurvivalRunGoal : MonoBehaviour
 
         SceneManager.LoadScene(mainMenuSceneName);
     }
+
+    public void SaveAndQuit()
+    {
+        if (runFinished) return;
+        var hp = FindAnyObjectByType<PlayerHealth>();
+        var xp = hp.GetComponent<PlayerXP>();
+        var data = new ArenaCheckpoint {
+            seconds = elapsedTime, position = hp.transform.position, health = hp.CurrentHealth,
+            level = xp.Level, xp = xp.CurrentXP, nextXP = xp.XPToNextLevel, collected = xp.TotalXPCollected,
+            mana = hp.GetComponent<MagicNova>().Mana, ranks = FindAnyObjectByType<UpgradeManager>().CaptureRanks()
+        };
+        enemySpawner.Capture(data);
+        data.Store();
+        ReturnToMenu();
+    }
+
+    private void RestoreCheckpoint(ArenaCheckpoint data)
+    {
+        elapsedTime = data.seconds;
+        var hp = FindAnyObjectByType<PlayerHealth>();
+        hp.GetComponent<Rigidbody2D>().position = data.position;
+        hp.RestoreHealth(data.health);
+        hp.GetComponent<PlayerXP>().Restore(data);
+        hp.GetComponent<MagicNova>().RestoreMana(data.mana);
+        FindAnyObjectByType<UpgradeManager>().RestoreRanks(data.ranks);
+        enemySpawner.Restore(data);
+        FindAnyObjectByType<GameHUD>().RestoreClock(data.seconds);
+    }
+
 }

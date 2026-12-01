@@ -49,4 +49,7 @@ public class EnemyHealth : MonoBehaviour
 
         Destroy(gameObject);
     }
+    public int RemainingHealth => currentHealth;
+    public GameObject GemPrefab => xpGemPrefab;
+    public void RestoreHealth(int hp) => currentHealth = Mathf.Clamp(hp, 1, maxHealth);
 }

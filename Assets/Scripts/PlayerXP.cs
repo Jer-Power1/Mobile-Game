@@ -1,4 +1,4 @@
-﻿
+
 using UnityEngine;
 
 public class PlayerXP : MonoBehaviour
@@ -78,4 +78,13 @@ public class PlayerXP : MonoBehaviour
             );
         }
     }
+
+    public void Restore(ArenaCheckpoint data)
+    {
+        level = data.level;
+        currentXP = data.xp;
+        xpToNextLevel = data.nextXP;
+        totalXPCollected = data.collected;
+    }
+
 }

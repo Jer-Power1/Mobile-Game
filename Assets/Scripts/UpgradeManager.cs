@@ -301,4 +301,24 @@ public class UpgradeManager : MonoBehaviour
 
         return count;
     }
+
+    private Upgrade[] OrderedUpgrades() => new[] { magicBolt, arcaneOrbit, magicNova, might, haste, swiftBoots };
+    public int[] CaptureRanks() => System.Array.ConvertAll(OrderedUpgrades(), upgrade => upgrade.level);
+    public int IconIndex(Upgrade upgrade) => System.Array.IndexOf(OrderedUpgrades(), upgrade);
+
+    public void RestoreRanks(int[] ranks)
+    {
+        var upgrades = OrderedUpgrades();
+        for (int i = 0; i < upgrades.Length; i++)
+        {
+            var item = upgrades[i];
+            while (item.level < Mathf.Clamp(ranks[i], 0, item.maxLevel))
+            {
+                item.owned = true;
+                item.level++;
+                ApplyUpgrade(item);
+            }
+        }
+    }
+
 }

@@ -25,6 +25,7 @@ public class MagicNova : MonoBehaviour
 
     private void Update()
     {
+        Mana = Mathf.Min(100f, Mana + Time.deltaTime * 8f);
         if (!unlocked)
             return;
 
@@ -35,7 +36,7 @@ public class MagicNova : MonoBehaviour
 
         if (timer >= cooldown)
         {
-            FireNova();
+            FireNova(GetCurrentRadius(), GetCurrentDamage());
             timer = 0f;
         }
     }
@@ -54,22 +55,25 @@ public class MagicNova : MonoBehaviour
         }
     }
 
-    private void FireNova()
+    public float Mana { get; private set; } = 100f;
+    public void RestoreMana(float mana) => Mana = Mathf.Clamp(mana, 0f, 100f);
+    public void CastPulse()
     {
-        float radius = GetCurrentRadius();
-        GameObject effect = Instantiate(
-    novaEffectPrefab,
-    transform.position,
-    Quaternion.identity
-);
+        if (Time.timeScale <= 0f || Mana < 100f) return;
+        Mana = 0f;
+        FireNova(baseRadius, Mathf.RoundToInt(4f * playerStats.DamageMultiplier));
+        GameSettings.Vibrate();
+    }
+
+    private void FireNova(float radius, int damage)
+    {
+        GameObject effect = Instantiate(novaEffectPrefab, transform.position, Quaternion.identity);
 
         effect.GetComponent<NovaEffect>().Setup(radius);
         Collider2D[] hits = Physics2D.OverlapCircleAll(
             transform.position,
             radius
         );
-
-        int damage = GetCurrentDamage();
 
         foreach (Collider2D hit in hits)
         {

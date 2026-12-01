@@ -19,3 +19,7 @@ The 1 December playtest uses package com.jer.rogue.playtest, version 0.5.0, code
 SHA-256: 153966e42895a74ed7adb7dd1850290df84aeef366afdb84ee25f6981c88ebff
 
 Unity opened the menu and game scenes and checked the About content, dismiss button and upgrade notice. The playtest includes pooled Magic Bolt projectiles, asynchronous arena loading, persistent sigils and health bonuses, and landscape rotation in both directions. The original November video predates these changes.
+
+## Progression and projectile checks
+
+On 1 December, two separate Unity 6000.6.0f1 Editor processes used a fresh test profile and the Game scene. The first invoked the victory path twice for the same run and verified that it awarded five sigils exactly once. It also checked that a retired Magic Bolt became inactive and that the pool returned the same object on its next request. The second process loaded the saved five sigils and verified that the player's starting health increased by five. These checks cover saving, reading after process restart and applying the reward. A physical Android relaunch remains to be tested.

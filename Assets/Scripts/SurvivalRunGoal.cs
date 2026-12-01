@@ -37,7 +37,17 @@ public class SurvivalRunGoal : MonoBehaviour
     private int totalVictories;
     private int lastDisplayedSeconds = -1;
 
+    [SerializeField] private EnemySpawner enemySpawner;
     private bool runFinished;
+    private float upgradeNoticeUntil;
+
+    public void AnnounceUpgrade(UpgradeManager.Upgrade upgrade)
+    {
+        if (objectiveText == null || runFinished) return;
+        objectiveText.text = $"<color=#FFD772>{upgrade.upgradeName}</color>  Lv {upgrade.level}";
+        upgradeNoticeUntil = elapsedTime + 2f;
+        lastDisplayedSeconds = -1;
+    }
 
     private void Start()
     {
@@ -258,7 +268,7 @@ public class SurvivalRunGoal : MonoBehaviour
 
     private void UpdateObjectiveText()
     {
-        if (objectiveText == null)
+        if (objectiveText == null || elapsedTime < upgradeNoticeUntil)
             return;
 
         float remaining = Mathf.Max(
@@ -278,7 +288,8 @@ public class SurvivalRunGoal : MonoBehaviour
         int seconds = totalSeconds % 60;
 
         objectiveText.text =
-            $"SURVIVE  {minutes:00}:{seconds:00}";
+            enemySpawner == null ? $"SURVIVE  {minutes:00}:{seconds:00}" :
+            $"WAVE {enemySpawner.CurrentStage}/4   {minutes:00}:{seconds:00}";
     }
 
     public void RestartRun()

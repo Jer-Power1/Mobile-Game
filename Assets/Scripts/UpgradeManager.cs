@@ -240,8 +240,8 @@ public class UpgradeManager : MonoBehaviour
     {
         if (upgrade == might)
         {
-            if (playerStats != null)
-                playerStats.UpgradeMight();
+            if (playerStats != null && playerStats.UpgradeMight() && arcaneOrbitWeapon != null)
+                arcaneOrbitWeapon.UpdateDamage();
         }
         else if (upgrade == haste)
         {

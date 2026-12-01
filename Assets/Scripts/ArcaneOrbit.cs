@@ -6,6 +6,7 @@ public class ArcaneOrbit : MonoBehaviour
     [SerializeField] private GameObject orbitProjectilePrefab;
 
     [Header("Weapon Stats")]
+    [SerializeField] private float bladeSpinSpeed = 360f;
     [SerializeField] private float orbitRadius = 2f;
     [SerializeField] private float rotationSpeed = 120f;
     [SerializeField] private int baseDamage = 1;
@@ -32,6 +33,7 @@ public class ArcaneOrbit : MonoBehaviour
         if (!unlocked || orbitProjectile == null)
             return;
 
+        orbitProjectile.transform.Rotate(0f, 0f, bladeSpinSpeed * Time.deltaTime);
         angle += rotationSpeed * Time.deltaTime;
 
         float radians = angle * Mathf.Deg2Rad;
@@ -87,7 +89,7 @@ public class ArcaneOrbit : MonoBehaviour
         UpdateDamage();
     }
 
-    private void UpdateDamage()
+    public void UpdateDamage()
     {
         if (orbitProjectile == null)
             return;

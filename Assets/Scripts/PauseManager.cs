@@ -45,7 +45,8 @@ public class PauseManager : MonoBehaviour
 
     public void PauseGame()
     {
-        if (isPaused)
+        // Upgrade and outcome screens own their own pause.
+        if (isPaused || Time.timeScale <= 0f)
             return;
 
         isPaused = true;

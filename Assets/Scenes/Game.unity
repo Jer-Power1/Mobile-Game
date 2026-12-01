@@ -3104,6 +3104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b77c09efb74890469739b442bc97e0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelUpUI
+  runGoal: {fileID: 1079260720}
   levelUpPanel: {fileID: 719429762}
   upgradeManager: {fileID: 423123627}
   choice1Button: {fileID: 509113895}
@@ -5312,6 +5313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffa9fbe898fdd054188e6439641ab655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SurvivalRunGoal
+  enemySpawner: {fileID: 591470362}
   survivalDuration: 180
   mainMenuSceneName: MainMenu
   objectiveText: {fileID: 1390853758}

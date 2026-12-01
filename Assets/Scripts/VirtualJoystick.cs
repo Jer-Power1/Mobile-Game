@@ -177,12 +177,11 @@ public class VirtualJoystick :
         Vector2 normalized =
             Vector2.ClampMagnitude(localPoint / radius, 1f);
 
-        input = normalized.magnitude < deadZone
-            ? Vector2.zero
-            : normalized;
+        float travel = Mathf.InverseLerp(Mathf.Clamp01(deadZone), 1f, normalized.magnitude);
+        input = normalized.normalized * travel;
 
         handle.anchoredPosition =
-            input * radius;
+            normalized * radius;
     }
 
     public void OnPointerUp(PointerEventData eventData)

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,6 +8,8 @@ public class LevelUpUI : MonoBehaviour
     [Header("References")]
     [SerializeField] private GameObject levelUpPanel;
     [SerializeField] private UpgradeManager upgradeManager;
+
+    [SerializeField] private SurvivalRunGoal runGoal;
 
     [Header("Choice Buttons")]
     [SerializeField] private Button choice1Button;
@@ -174,6 +176,7 @@ public class LevelUpUI : MonoBehaviour
             selectedUpgrade
         );
 
+        if (runGoal != null) runGoal.AnnounceUpgrade(selectedUpgrade);
         CloseLevelUp();
     }
 

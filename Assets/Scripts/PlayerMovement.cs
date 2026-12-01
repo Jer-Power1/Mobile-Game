@@ -44,7 +44,7 @@ public class PlayerMovement : MonoBehaviour
         Vector2 keyboardInput = GetKeyboardInput();
         Vector2 joystickInput = GetJoystickInput();
 
-        if (joystickInput.sqrMagnitude > 0.01f)
+        if (joystickInput.sqrMagnitude > 0f)
         {
             movement = joystickInput;
         }

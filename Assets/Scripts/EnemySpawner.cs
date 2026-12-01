@@ -38,6 +38,7 @@ public class EnemySpawner : MonoBehaviour
 
     private int currentMaxEnemies;
     private int currentStage;
+    public int CurrentStage => Mathf.Max(1, currentStage);
 
     private void Start()
     {

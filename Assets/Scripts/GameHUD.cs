@@ -17,6 +17,8 @@ public class GameHUD : MonoBehaviour
     [SerializeField] private TMP_Text timerText;
 
     private float runTime;
+    private int displayedLevel = -1;
+    private int displayedSecond = -1;
 
     private void Start()
     {
@@ -67,8 +69,9 @@ public class GameHUD : MonoBehaviour
             xpBar.value = playerXP.CurrentXP;
         }
 
-        if (playerXP != null && levelText != null)
+        if (playerXP != null && levelText != null && playerXP.Level != displayedLevel)
         {
+            displayedLevel = playerXP.Level;
             levelText.text = $"Level {playerXP.Level}";
         }
     }
@@ -78,8 +81,11 @@ public class GameHUD : MonoBehaviour
         if (timerText == null)
             return;
 
-        int minutes = Mathf.FloorToInt(runTime / 60f);
-        int seconds = Mathf.FloorToInt(runTime % 60f);
+        int totalSeconds = Mathf.FloorToInt(runTime);
+        if (displayedSecond == totalSeconds) return;
+        displayedSecond = totalSeconds;
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
 
         timerText.text = $"{minutes:00}:{seconds:00}";
     }

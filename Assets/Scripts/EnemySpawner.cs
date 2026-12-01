@@ -188,6 +188,17 @@ public class EnemySpawner : MonoBehaviour
         difficultyTimer = data.difficultyTimer;
         currentSpawnInterval = data.interval;
         UpdateDifficultyStage();
+        // The scene contains a starter demon. A continued run owns its entire population.
+        foreach (var starter in FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None))
+        {
+            starter.gameObject.SetActive(false);
+            Destroy(starter.gameObject);
+        }
+        foreach (var starter in FindObjectsByType<XPGem>(FindObjectsSortMode.None))
+        {
+            starter.gameObject.SetActive(false);
+            Destroy(starter.gameObject);
+        }
         foreach (var enemy in data.enemies)
             Instantiate(enemyPrefab, enemy.position, Quaternion.identity).GetComponent<EnemyHealth>().RestoreHealth(enemy.health);
         var gemPrefab = enemyPrefab.GetComponent<EnemyHealth>().GemPrefab;

@@ -1,6 +1,6 @@
 # Arcane Survivor — Known Issues and Verification Log (CA2)
 
-**Version:** Archived CA2 playtest APK reports 0.1.0, code 1. Current source settings specify 0.5.0, code 5.
+**Version:** Archived CA2 playtest APK reports 0.1.0, code 1. Current source settings specify 0.6.0, code 6.
 **Engine:** Unity 6000.6.0f1  
 **Platform:** Android  
 **Updated:** 15 November 2026
@@ -14,7 +14,7 @@ This file distinguishes **known limitations** from **tests that still need verif
 | KI-01 | Medium | Old CA1 APK cannot be upgraded using the new signing certificate | Installing a differently signed APK over an existing app with the same package name can produce `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. | Back up any needed local data, uninstall the older app, then install the newly signed CA2 APK. Retain the new keystore for subsequent builds. |
 | KI-02 | Low | Arcane Orbit sawblade rotation may not visually animate as intended | The orbit weapon was usable, but a separate spinning sawblade visual had not been confirmed working during the earlier art pass. | Source now rotates the blade independently around its axis. Visual confirmation on Android is pending. |
 | KI-03 | Medium | Enemy and XP gem spawning uses `Instantiate` / `Destroy` rather than pooling | During combat, spawned/destroyed GameObjects may contribute to allocation spikes. The active-enemy cap limits crowding but does not replace pooling. | Profile on device and prioritise measured improvements; note as technical debt until pooling is implemented. |
-| KI-04 | Low | Unfinished run is not restored to its exact state | Saving retains summary statistics, not character position, enemy positions, active upgrades or remaining time. | Deliberate scope limit for a short three-minute run; Editor restart verified for sigils and the resulting health bonus. Android relaunch and full run-statistic verification remain pending. |
+| KI-04 | Low | Transient combat effects reset on Continue | The checkpoint restores actors, resources, upgrades and wave progress. Bolts in flight and weapon cooldowns restart on entry. | Verify a save, cold relaunch and continue on the intended Android handsets. |
 
 ## Pending verification before CA2 submission
 

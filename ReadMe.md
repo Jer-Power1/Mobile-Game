@@ -7,11 +7,13 @@
 
 ## Gameplay and controls
 
-1. Choose **Play** from the main menu.
+1. Choose **Begin run** from the main menu.
 2. Move the knight using the **floating virtual joystick**: touch and drag within the left portion of the screen. The joystick appears wherever the drag begins. Keyboard movement (WASD or arrow keys) is also available for Editor testing.
 3. Weapons fire automatically. Defeat demons, collect the dropped blue XP gems, and choose one of the offered upgrades when levelling up.
 4. Survive until the three-minute countdown ends to reach **Victory**, or lose all health to reach **Game Over**.
 5. Use **Pause / Resume** during a run. After a run, use **Play Again** or **Main Menu**, as available.
+
+When the blue mana gauge fills, tap **Cast pulse** to hit nearby enemies. Mana recharges during active play. The gold XP gauge tracks progress toward an upgrade.
 
 Each completed minute earns one sigil, and victory earns two more. Every three lifetime sigils grant five additional starting HP, up to 15. The outcome screen shows earned sigils. The next run reads the saved ward bonus.
 
@@ -32,7 +34,7 @@ The weapons and progression systems include **Magic Bolt**, **Arcane Orbit**, **
 | Package name | `com.jer.rogue` |
 | Original test device | Samsung Galaxy S23 Ultra |
 
-**Build identity.** The current project settings specify version 0.5.0 and Android version code 5. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
+**Build identity.** The current project settings specify version 0.6.0 and Android version code 6. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
 
 ## Build a release APK
 
@@ -64,7 +66,7 @@ Defeated demons drop XP gems. XP is accumulated until a level-up threshold is me
 
 The game has a local telemetry implementation using Unity Console messages prefixed `[telemetry]` and an optional `telemetry.log` stored in `Application.persistentDataPath`. Events include `session_start`, `level_start`, `level_up`, `upgrade_purchased` (the name refers to a **free upgrade selection**, not an IAP), `level_complete`, and `level_fail`. No third-party analytics SDK is required. See `docs/CA2/Economy_Telemetry_Map.md`.
 
-A lightweight `PlayerPrefs` save system is intended to retain **best survival time, runs played, victories and last run result** between launches. It does **not** currently restore an unfinished combat encounter. Save/load behaviour on a physical Android device must be checked and documented before final submission.
+Open **Pause** and choose **Save & Quit** to return to the menu. **Continue run** restores the last checkpoint, including position, HP, XP, equipment, mana, wave time, surviving enemies and dropped gems. A victory or defeat closes the checkpoint and records the result. A new process can read the checkpoint from local PlayerPrefs. Transient projectiles and attack cooldowns restart on entry.
 
 ## CA2 evidence and documentation
 
@@ -87,9 +89,11 @@ CA1 background documents are kept in `docs/CA1/`, including the original install
 
 ## Known issues and current verification status
 
-See **[KnownIssues.md](KnownIssues.md)** for the full issue list, severity, workarounds and outstanding verification. In particular, Magic Bolt projectiles use a bounded pool; enemies and XP gems still use instantiation, exact mid-run restoration is out of scope, and the Android lifecycle/performance evidence must be verified on device. A visually spinning Arcane Orbit sawblade may also need additional polish.
+See **[KnownIssues.md](KnownIssues.md)** for the full issue list, severity, workarounds and outstanding verification. In particular, Magic Bolt projectiles use a bounded pool; enemies and XP gems still use instantiation, and the Android lifecycle/performance evidence must be verified on device. A visually spinning Arcane Orbit sawblade may also need additional polish.
 
 ## AI assistance and attribution
+
+The cloister key art and six upgrade illustrations were generated for Arcane Survivor. The framed UI controls were created for its landscape layout.
 
 ChatGPT was used as a **development assistant** to help draft, debug and revise Unity C# scripts, propose UI layouts and enemy balancing, and structure technical documentation and reflective writing. The project owner is responsible for reviewing the resulting code, integrating it into Unity, playtesting behaviour and measuring performance. AI assistance does **not** substitute for device test evidence. Any externally sourced art, packages or code should also be credited in the final project documentation as appropriate.
 

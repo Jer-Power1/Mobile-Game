@@ -13,6 +13,11 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float separationRadius = 1.5f;
     [SerializeField] private float separationStrength = 1.5f;
 
+    public void Configure(float speedFactor, float standOff)
+    {
+        moveSpeed *= speedFactor;
+        stoppingDistance = standOff;
+    }
     private Transform player;
     private Rigidbody2D rb;
 
@@ -21,6 +26,20 @@ public class EnemyMovement : MonoBehaviour
 
     private static int nextEnemyOrder;
     private int enemyOrder;
+
+    public static EnemyMovement NearestTo(Vector2 position, float range)
+    {
+        EnemyMovement nearest = null;
+        float limit = range * range;
+        foreach (var enemy in activeEnemies)
+        {
+            float distance = ((Vector2)enemy.transform.position - position).sqrMagnitude;
+            if (distance >= limit) continue;
+            nearest = enemy;
+            limit = distance;
+        }
+        return nearest;
+    }
 
     public static int ActiveCount => activeEnemies.Count;
 

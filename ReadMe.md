@@ -1,6 +1,6 @@
 # Arcane Survivor
 
-**Arcane Survivor** is a 2D, top-down arena-survival game made in **Unity 6.6** for SETU's Mobile Game Development module. The player controls a staff-wielding knight, survives waves of demons, collects XP gems, and chooses weapon or passive upgrades. The current playable goal is to **survive for three minutes**.
+**Arcane Survivor** is a 2D, top-down arena-survival game made in **Unity 6.6** for SETU's Mobile Game Development module. The player controls a staff-wielding knight, survives waves of demons, collects XP gems, and chooses weapon or passive upgrades. The current playable goal is to **survive three minutes and defeat all three red wardens**.
 
 **Repository:** https://github.com/Jer-Power1/Mobile-Game  
 **Platform:** Android (sideloaded APK; no store release)
@@ -10,14 +10,23 @@
 1. Choose **Begin run** from the main menu.
 2. Move the knight using the **floating virtual joystick**: touch and drag within the left portion of the screen. The joystick appears wherever the drag begins. Keyboard movement (WASD or arrow keys) is also available for Editor testing.
 3. Weapons fire automatically. Defeat demons, collect the dropped blue XP gems, and choose one of the offered upgrades when levelling up.
-4. Survive until the three-minute countdown ends to reach **Victory**, or lose all health to reach **Game Over**.
-5. Use **Pause / Resume** during a run. After a run, use **Play Again** or **Main Menu**, as available.
+4. Defeat the wardens that arrive at 1:00, 2:00 and 3:00 to reach **Victory**, or lose all health to reach **Game Over**.
+5. Use **Pause / Resume** during a run, or **Save & Quit** to return to the start menu. Choose **Continue run** there to restore the checkpoint, including after relaunch. After a run, use **Play Again** or **Main Menu**, as available.
 
 When the blue mana gauge fills, tap **Cast pulse** to hit nearby enemies. Mana recharges during active play. The gold XP gauge tracks progress toward an upgrade.
 
 Each completed minute earns one sigil, and victory earns two more. Every three lifetime sigils grant five additional starting HP, up to 15. The outcome screen shows earned sigils. The next run reads the saved ward bonus.
 
-The weapons and progression systems include **Magic Bolt**, **Arcane Orbit**, **Magic Nova**, and passive upgrades such as Might, Haste, and Swift Boots. The knight and demons use animated sprites. Enemy AI combines chasing and separation, while the spawner limits active enemies and increases pressure in stages to reduce overcrowding.
+Small yellow slingers keep their distance and fire aimed shards. Any weapon or the manual pulse can shatter a shard. Red wardens move slowly, have 26, 34 and 42 HP respectively, and each grants an immediate upgrade choice while preserving banked XP.
+
+| Upgrade | Effect |
+| --- | --- |
+| Magic Bolt | Each rank adds 12% of the starting fire rate. Every other rank adds damage. |
+| Arcane Orbit | Ranks 1 through 6 each add a sawblade. The final two ranks increase damage. |
+| Rift Lance | Fires a violet horizontal strike on the side of the nearest enemy. Ranks increase reach, width and damage. |
+| Pulse Mastery | Each of five ranks adds one base damage, 0.35 units of radius and 1.2 mana per second to the manual cyan pulse. A full recharge takes 12.5 seconds initially and about 7.1 seconds at rank five. |
+
+Passive choices include Might, Haste and Swift Boots. The knight and demons use animated sprites. Enemy AI combines chasing and separation, while the spawner limits active enemies and increases pressure in stages to reduce overcrowding.
 
 ## Development environment and Android targets
 
@@ -34,7 +43,7 @@ The weapons and progression systems include **Magic Bolt**, **Arcane Orbit**, **
 | Package name | `com.jer.rogue` |
 | Original test device | Samsung Galaxy S23 Ultra |
 
-**Build identity.** The current project settings specify version 0.6.0 and Android version code 6. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
+**Build identity.** The current project settings specify version 0.7.0 and Android version code 7. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
 
 ## Build a release APK
 

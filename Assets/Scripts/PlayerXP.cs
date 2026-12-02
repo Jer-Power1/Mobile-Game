@@ -39,9 +39,11 @@ public class PlayerXP : MonoBehaviour
         }
     }
 
-    private void LevelUp()
+    public void GrantBossLevel() => LevelUp(true);
+
+    private void LevelUp(bool bossReward = false)
     {
-        int xpCost = xpToNextLevel;
+        int xpCost = bossReward ? 0 : xpToNextLevel;
 
         // Spend the XP needed for this level.
         // Any extra XP is carried forward.

@@ -112,7 +112,7 @@ public class SurvivalRunGoal : MonoBehaviour
 
         UpdateObjectiveText();
 
-        if (elapsedTime >= survivalDuration)
+        if (elapsedTime >= survivalDuration && (enemySpawner == null || enemySpawner.WardensCleared))
         {
             FinishRun(true);
         }
@@ -302,6 +302,7 @@ public class SurvivalRunGoal : MonoBehaviour
         int seconds = totalSeconds % 60;
 
         objectiveText.text =
+            totalSeconds == 0 ? "Defeat the red wardens" :
             enemySpawner == null ? $"SURVIVE  {minutes:00}:{seconds:00}" :
             $"WAVE {enemySpawner.CurrentStage}/4   {minutes:00}:{seconds:00}";
     }

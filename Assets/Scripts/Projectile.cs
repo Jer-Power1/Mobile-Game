@@ -74,6 +74,7 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (isSetup && other.TryGetComponent<HostileShot>(out var shot)) { shot.Break(); Retire(); return; }
         EnemyHealth enemy =
             other.GetComponent<EnemyHealth>();
 

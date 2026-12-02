@@ -11,6 +11,31 @@ public class EnemyHealth : MonoBehaviour
 
     private int currentHealth;
     private bool isDead;
+    public DemonKind Kind { get; private set; }
+    public int BossMinute { get; private set; }
+    public DemonSlinger Slinger { get; private set; }
+    private static Material goldPalette, redPalette;
+
+    public void Configure(DemonKind kind, int minute)
+    {
+        Kind = kind;
+        if (kind == DemonKind.Basic) return;
+        bool boss = kind == DemonKind.Warden;
+        BossMinute = boss ? minute : 0;
+        maxHealth = boss ? 18 + 8 * minute : 2;
+        currentHealth = maxHealth;
+        transform.localScale *= boss ? 1.85f : .72f;
+        GetComponent<EnemyMovement>().Configure(boss ? .54f : .88f, boss ? .65f : 4.2f);
+        if (!boss) Slinger = gameObject.AddComponent<DemonSlinger>();
+        ref Material palette = ref (boss ? ref redPalette : ref goldPalette);
+        if (palette == null)
+        {
+            palette = new Material(Resources.Load<Shader>("DemonPalette"));
+            palette.color = boss ? new Color(1f,.12f,.09f) : new Color(1f,.84f,.12f);
+        }
+        foreach (var renderer in GetComponentsInChildren<SpriteRenderer>())
+            renderer.sharedMaterial = palette;
+    }
 
     private void OnEnable()
     {
@@ -37,6 +62,7 @@ public class EnemyHealth : MonoBehaviour
             return;
 
         isDead = true;
+        if (Kind == DemonKind.Warden) FindAnyObjectByType<PlayerXP>()?.GrantBossLevel();
 
         if (xpGemPrefab != null)
         {

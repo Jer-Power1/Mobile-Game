@@ -7,7 +7,8 @@ public class UpgradeManager : MonoBehaviour
     public enum UpgradeType
     {
         Weapon,
-        Passive
+        Passive,
+        Spell
     }
 
     [System.Serializable]
@@ -47,7 +48,7 @@ public class UpgradeManager : MonoBehaviour
 
     public Upgrade magicNova = new Upgrade
     {
-        upgradeName = "Magic Nova",
+        upgradeName = "Rift Lance",
         type = UpgradeType.Weapon,
         level = 0,
         maxLevel = 8,
@@ -82,6 +83,7 @@ public class UpgradeManager : MonoBehaviour
         owned = false
     };
 
+    public Upgrade pulse = new Upgrade { upgradeName = "Arcane Pulse", type = UpgradeType.Spell, maxLevel = 5 };
     private const int MaxWeapons = 3;
     private const int MaxPassives = 3;
 
@@ -161,7 +163,8 @@ public class UpgradeManager : MonoBehaviour
             magicNova,
             might,
             haste,
-            swiftBoots
+            swiftBoots,
+            pulse
         };
 
         int weaponCount = CountOwnedWeapons();
@@ -238,7 +241,8 @@ public class UpgradeManager : MonoBehaviour
 
     private void ApplyUpgrade(Upgrade upgrade)
     {
-        if (upgrade == might)
+        if (upgrade == pulse) magicNovaWeapon.UpgradePulse();
+        else if (upgrade == might)
         {
             if (playerStats != null && playerStats.UpgradeMight() && arcaneOrbitWeapon != null)
                 arcaneOrbitWeapon.UpdateDamage();
@@ -302,14 +306,14 @@ public class UpgradeManager : MonoBehaviour
         return count;
     }
 
-    private Upgrade[] OrderedUpgrades() => new[] { magicBolt, arcaneOrbit, magicNova, might, haste, swiftBoots };
+    private Upgrade[] OrderedUpgrades() => new[] { magicBolt, arcaneOrbit, magicNova, might, haste, swiftBoots, pulse };
     public int[] CaptureRanks() => System.Array.ConvertAll(OrderedUpgrades(), upgrade => upgrade.level);
     public int IconIndex(Upgrade upgrade) => System.Array.IndexOf(OrderedUpgrades(), upgrade);
 
     public void RestoreRanks(int[] ranks)
     {
         var upgrades = OrderedUpgrades();
-        for (int i = 0; i < upgrades.Length; i++)
+        for (int i = 0; i < Mathf.Min(upgrades.Length, ranks.Length); i++)
         {
             var item = upgrades[i];
             while (item.level < Mathf.Clamp(ranks[i], 0, item.maxLevel))

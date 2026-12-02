@@ -25,7 +25,7 @@ public class MagicNova : MonoBehaviour
 
     private void Update()
     {
-        Mana = Mathf.Min(100f, Mana + Time.deltaTime * 8f);
+        Mana = Mathf.Min(100f, Mana + Time.deltaTime * (8f + 1.2f * PulseRank));
         if (!unlocked)
             return;
 
@@ -36,7 +36,7 @@ public class MagicNova : MonoBehaviour
 
         if (timer >= cooldown)
         {
-            FireNova(GetCurrentRadius(), GetCurrentDamage());
+            FireLance();
             timer = 0f;
         }
     }
@@ -55,13 +55,15 @@ public class MagicNova : MonoBehaviour
         }
     }
 
+    public int PulseRank { get; private set; }
+    public void UpgradePulse() => PulseRank = Mathf.Min(PulseRank + 1, 5);
     public float Mana { get; private set; } = 100f;
     public void RestoreMana(float mana) => Mana = Mathf.Clamp(mana, 0f, 100f);
     public void CastPulse()
     {
         if (Time.timeScale <= 0f || Mana < 100f) return;
         Mana = 0f;
-        FireNova(baseRadius, Mathf.RoundToInt(4f * playerStats.DamageMultiplier));
+        FireNova(baseRadius + .35f * PulseRank, Mathf.RoundToInt((4 + PulseRank) * playerStats.DamageMultiplier));
         GameSettings.Vibrate();
     }
 
@@ -69,7 +71,7 @@ public class MagicNova : MonoBehaviour
     {
         GameObject effect = Instantiate(novaEffectPrefab, transform.position, Quaternion.identity);
 
-        effect.GetComponent<NovaEffect>().Setup(radius);
+        effect.GetComponent<NovaEffect>().Setup(new Vector2(radius * 2f, radius * 2f), new Color(.2f,.9f,1f));
         Collider2D[] hits = Physics2D.OverlapCircleAll(
             transform.position,
             radius
@@ -77,6 +79,7 @@ public class MagicNova : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
+            if (hit.TryGetComponent<HostileShot>(out var shot)) { shot.Break(); continue; }
             if (!hit.CompareTag("Enemy"))
                 continue;
 
@@ -89,8 +92,25 @@ public class MagicNova : MonoBehaviour
         }
 
         Debug.Log(
-            $"Magic Nova fired - Damage: {damage}, Radius: {radius}"
+            $"Pulse cast - Damage: {damage}, Radius: {radius}"
         );
+    }
+
+    private float lastSide = 1f;
+    private void FireLance()
+    {
+        var closest = EnemyMovement.NearestTo(transform.position, 12f);
+        if (closest != null) lastSide = closest.transform.position.x < transform.position.x ? -1f : 1f;
+        float length = 4f + .35f * (weaponLevel - 1);
+        Vector2 centre = (Vector2)transform.position + Vector2.right * (lastSide * length * .5f);
+        var size = new Vector2(length, 1.2f + .12f * weaponLevel);
+        var effect = Instantiate(novaEffectPrefab, centre, Quaternion.identity);
+        effect.GetComponent<NovaEffect>().Setup(size, new Color(.95f,.25f,1f));
+        foreach (var hit in Physics2D.OverlapBoxAll(centre, size, 0f))
+        {
+            if (hit.TryGetComponent<HostileShot>(out var shot)) shot.Break();
+            else if (hit.TryGetComponent<EnemyHealth>(out var enemy)) enemy.TakeDamage(GetCurrentDamage());
+        }
     }
 
     private int GetCurrentDamage()
@@ -108,7 +128,7 @@ public class MagicNova : MonoBehaviour
 
     private float GetCurrentRadius()
     {
-        return baseRadius + ((weaponLevel - 1) * 0.15f);
+        return baseRadius + .35f * PulseRank;
     }
 
     private void OnDrawGizmosSelected()

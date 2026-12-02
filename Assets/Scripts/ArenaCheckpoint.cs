@@ -10,6 +10,7 @@ public class ArenaCheckpoint
     public Vector2 position;
     public int health, level, xp, nextXP, collected;
     public int[] ranks;
+    public int bossesSpawned;
     public EnemyState[] enemies;
     public Vector2[] gems;
 
@@ -18,6 +19,9 @@ public class ArenaCheckpoint
     {
         public Vector2 position;
         public int health;
+        public DemonKind kind;
+        public float shotDelay;
+        public int bossMinute;
     }
 
     public static ArenaCheckpoint Read()
@@ -27,7 +31,7 @@ public class ArenaCheckpoint
         {
             var data = JsonUtility.FromJson<ArenaCheckpoint>(PlayerPrefs.GetString(Key));
             if (data != null && data.version == 1 && data.health > 0 && data.nextXP > 0 &&
-                data.ranks?.Length == 6 && data.enemies != null && data.gems != null)
+                (data.ranks?.Length == 6 || data.ranks?.Length == 7) && data.enemies != null && data.gems != null)
                 return data;
         }
         catch (ArgumentException error) { Debug.LogWarning(error.Message); }

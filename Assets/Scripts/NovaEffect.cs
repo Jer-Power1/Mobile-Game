@@ -10,13 +10,13 @@ public class NovaEffect : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Color startColor;
 
-    public void Setup(float radius)
+    public void Setup(Vector2 size, Color tint)
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        startColor = spriteRenderer.color;
+        spriteRenderer.color = startColor = tint;
 
         // Circle diameter = radius * 2
-        targetScale = Vector3.one * radius * 2f;
+        targetScale = new Vector3(size.x, size.y, 1);
 
         transform.localScale = Vector3.zero;
     }

@@ -42,8 +42,10 @@ public class LevelUpUI : MonoBehaviour
         );
     }
 
+    private int queuedChoices;
     public void ShowLevelUp()
     {
+        if (currentChoices.Count > 0) { queuedChoices++; return; }
         currentChoices = upgradeManager.GetUpgradeChoices();
 
         if (currentChoices.Count == 0)
@@ -110,7 +112,7 @@ public class LevelUpUI : MonoBehaviour
             }
             else
             {
-                status = "NEW PASSIVE";
+                status = upgrade == upgradeManager.pulse ? "PULSE MASTERY" : "NEW PASSIVE";
             }
         }
         else
@@ -131,19 +133,20 @@ public class LevelUpUI : MonoBehaviour
     private string GetDescription(
         UpgradeManager.Upgrade upgrade)
     {
+        if (upgrade == upgradeManager.pulse) return "+1 damage, +0.35 radius and faster mana recharge.";
         if (upgrade == upgradeManager.magicBolt)
         {
-            return "Fires at the nearest enemy.\nIncreases damage.";
+            return "+12% base fire rate per rank. Damage rises every two ranks.";
         }
 
         if (upgrade == upgradeManager.arcaneOrbit)
         {
-            return "A magical orb circles you.\nIncreases damage.";
+            return upgrade.level < 6 ? "Adds one orbiting sawblade (up to six)." : "Sharpens all six blades: +1 base damage.";
         }
 
         if (upgrade == upgradeManager.magicNova)
         {
-            return "Damages nearby enemies.\nIncreases damage and radius.";
+            return "Strikes a violet lane to the left or right. Each rank adds reach and damage.";
         }
 
         if (upgrade == upgradeManager.might)
@@ -190,5 +193,6 @@ public class LevelUpUI : MonoBehaviour
         Time.timeScale = 1f;
 
         currentChoices.Clear();
+        if (queuedChoices > 0) { queuedChoices--; ShowLevelUp(); }
     }
 }

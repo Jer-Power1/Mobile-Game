@@ -11,6 +11,7 @@ public class OrbitProjectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.TryGetComponent<HostileShot>(out var shot)) { shot.Break(); return; }
         if (!other.CompareTag("Enemy"))
             return;
 

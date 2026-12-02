@@ -31,7 +31,7 @@ public class AutoAttack : MonoBehaviour
         timer += Time.deltaTime;
 
         float currentInterval =
-            baseAttackInterval / stats.AttackSpeedMultiplier;
+            baseAttackInterval / (stats.AttackSpeedMultiplier * (1f + .12f * (weaponLevel - 1)));
 
         if (timer >= currentInterval)
         {
@@ -52,7 +52,7 @@ public class AutoAttack : MonoBehaviour
 
     private void Attack()
     {
-        GameObject target = FindClosestEnemy();
+        var target = EnemyMovement.NearestTo(transform.position, attackRange);
 
         if (target == null)
             return;
@@ -64,9 +64,9 @@ public class AutoAttack : MonoBehaviour
         bolt.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
         bolt.gameObject.SetActive(true);
 
-        // Magic Bolt gains +1 base damage per weapon level
+        // Magic Bolt gains +1 base damage every other weapon level
         int weaponDamage =
-            baseDamage + (weaponLevel - 1);
+            baseDamage + (weaponLevel - 1) / 2;
 
         // Might passive affects Magic Bolt damage
         int finalDamage = Mathf.Max(
@@ -77,31 +77,5 @@ public class AutoAttack : MonoBehaviour
         );
 
         bolt.Setup(direction, finalDamage, boltPool);
-    }
-
-    private GameObject FindClosestEnemy()
-    {
-        GameObject[] enemies =
-            GameObject.FindGameObjectsWithTag("Enemy");
-
-        GameObject closest = null;
-        float closestDistance = attackRange;
-
-        foreach (GameObject enemy in enemies)
-        {
-            float distance =
-                Vector2.Distance(
-                    transform.position,
-                    enemy.transform.position
-                );
-
-            if (distance < closestDistance)
-            {
-                closestDistance = distance;
-                closest = enemy;
-            }
-        }
-
-        return closest;
     }
 }

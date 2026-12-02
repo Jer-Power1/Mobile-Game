@@ -1,115 +1,54 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ArcaneOrbit : MonoBehaviour
 {
-    [Header("Weapon")]
     [SerializeField] private GameObject orbitProjectilePrefab;
-
-    [Header("Weapon Stats")]
     [SerializeField] private float bladeSpinSpeed = 360f;
     [SerializeField] private float orbitRadius = 2f;
     [SerializeField] private float rotationSpeed = 120f;
     [SerializeField] private int baseDamage = 1;
-
+    private readonly List<OrbitProjectile> blades = new();
     private PlayerStats playerStats;
-    private GameObject orbitProjectile;
-
     private float angle;
-
-    // Starts locked
-    private bool unlocked = false;
-    private int weaponLevel = 0;
-
-    public int Level => weaponLevel;
-    public bool Unlocked => unlocked;
-
-    private void Awake()
-    {
-        playerStats = GetComponent<PlayerStats>();
-    }
+    public int Level { get; private set; }
+    public bool Unlocked => Level > 0;
+    private void Awake() => playerStats = GetComponent<PlayerStats>();
 
     private void Update()
     {
-        if (!unlocked || orbitProjectile == null)
-            return;
+        if (!Unlocked) return;
+        angle = Mathf.Repeat(angle + rotationSpeed * Time.deltaTime, 360f);
+        PositionBlades();
+    }
 
-        orbitProjectile.transform.Rotate(0f, 0f, bladeSpinSpeed * Time.deltaTime);
-        angle += rotationSpeed * Time.deltaTime;
-
-        float radians = angle * Mathf.Deg2Rad;
-
-        Vector2 offset = new Vector2(
-            Mathf.Cos(radians),
-            Mathf.Sin(radians)
-        ) * orbitRadius;
-
-        orbitProjectile.transform.position =
-            (Vector2)transform.position + offset;
+    private void PositionBlades()
+    {
+        for (int i = 0; i < blades.Count; i++)
+        {
+            float radians = (angle + i * 360f / blades.Count) * Mathf.Deg2Rad;
+            var blade = blades[i].transform;
+            blade.position = (Vector2)transform.position + new Vector2(Mathf.Cos(radians),Mathf.Sin(radians)) * orbitRadius;
+            blade.Rotate(0, 0, bladeSpinSpeed * Time.deltaTime);
+        }
     }
 
     public void UpgradeWeapon()
     {
-        if (weaponLevel >= 8)
-            return;
-
-        weaponLevel++;
-
-        // First upgrade unlocks the weapon
-        if (!unlocked)
+        if (Level >= 8) return;
+        Level++;
+        if (blades.Count < 6)
         {
-            unlocked = true;
-            CreateOrb();
+            var blade = Instantiate(orbitProjectilePrefab,transform.position,Quaternion.identity);
+            blades.Add(blade.GetComponent<OrbitProjectile>());
+            PositionBlades();
         }
-
-        UpdateDamage();
-
-        Debug.Log($"Arcane Orbit upgraded to Level {weaponLevel}");
-    }
-
-    private void CreateOrb()
-    {
-        if (orbitProjectilePrefab == null)
-        {
-            Debug.LogError(
-                "Arcane Orbit: Orbit Projectile Prefab is not assigned!"
-            );
-
-            return;
-        }
-
-        Vector2 startPosition =
-            (Vector2)transform.position + Vector2.right * orbitRadius;
-
-        orbitProjectile = Instantiate(
-            orbitProjectilePrefab,
-            startPosition,
-            Quaternion.identity
-        );
-
         UpdateDamage();
     }
 
     public void UpdateDamage()
     {
-        if (orbitProjectile == null)
-            return;
-
-        int weaponDamage =
-            baseDamage + (weaponLevel - 1);
-
-        int finalDamage = Mathf.Max(
-            1,
-            Mathf.RoundToInt(
-                weaponDamage * playerStats.DamageMultiplier
-            )
-        );
-
-        OrbitProjectile projectile =
-            orbitProjectile.GetComponent<OrbitProjectile>();
-
-        if (projectile != null)
-        {
-            projectile.SetDamage(finalDamage);
-        }
+        int damage = Mathf.Max(1, Mathf.RoundToInt((baseDamage + Mathf.Max(0, Level - 6)) * playerStats.DamageMultiplier));
+        foreach (var blade in blades) blade.SetDamage(damage);
     }
 }

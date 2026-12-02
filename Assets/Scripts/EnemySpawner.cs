@@ -38,6 +38,10 @@ public class EnemySpawner : MonoBehaviour
 
     private int currentMaxEnemies;
     private int currentStage;
+    private int bossesSpawned;
+    private readonly System.Collections.Generic.List<EnemyHealth> wardens = new();
+    public bool WardensCleared => bossesSpawned >= 3 && !wardens.Exists(b => b != null && b.RemainingHealth > 0);
+
     public int CurrentStage => Mathf.Max(1, currentStage);
 
     private void Start()
@@ -73,6 +77,10 @@ public class EnemySpawner : MonoBehaviour
         difficultyTimer += Time.deltaTime;
 
         UpdateDifficultyStage();
+        int due = Mathf.Min(3, Mathf.FloorToInt(elapsedTime / 60f));
+        while (bossesSpawned < due)
+            SpawnEnemy(DemonKind.Warden, ++bossesSpawned);
+        if (elapsedTime >= 180f) return;
 
         if (difficultyIncreaseEvery > 0f)
         {
@@ -90,7 +98,8 @@ public class EnemySpawner : MonoBehaviour
             // No new enemies while the arena is crowded.
             if (EnemyMovement.ActiveCount < currentMaxEnemies)
             {
-                SpawnEnemy();
+                var kind = elapsedTime >= 15f && Random.value < .23f ? DemonKind.Slinger : DemonKind.Basic;
+                SpawnEnemy(kind, 0);
             }
         }
     }
@@ -131,7 +140,7 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    private void SpawnEnemy()
+    private void SpawnEnemy(DemonKind kind, int minute)
     {
         if (enemyPrefab == null || player == null)
             return;
@@ -147,11 +156,15 @@ public class EnemySpawner : MonoBehaviour
             (Vector2)player.position +
             randomDirection * spawnDistance;
 
-        Instantiate(
-            enemyPrefab,
-            spawnPosition,
-            Quaternion.identity
-        );
+        CreateEnemy(spawnPosition, kind, minute);
+    }
+
+    private EnemyHealth CreateEnemy(Vector2 position, DemonKind kind, int minute)
+    {
+        var enemy = Instantiate(enemyPrefab, position, Quaternion.identity).GetComponent<EnemyHealth>();
+        enemy.Configure(kind, minute);
+        if (kind == DemonKind.Warden) wardens.Add(enemy);
+        return enemy;
     }
 
     private void IncreaseDifficulty()
@@ -170,12 +183,13 @@ public class EnemySpawner : MonoBehaviour
 
     public void Capture(ArenaCheckpoint data)
     {
+        data.bossesSpawned = bossesSpawned;
         data.spawnTimer = spawnTimer;
         data.difficultyTimer = difficultyTimer;
         data.interval = currentSpawnInterval;
         var active = FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None);
         data.enemies = System.Array.ConvertAll(active, enemy =>
-            new ArenaCheckpoint.EnemyState {position = enemy.transform.position, health = enemy.RemainingHealth});
+            new ArenaCheckpoint.EnemyState {position = enemy.transform.position, health = enemy.RemainingHealth, kind = enemy.Kind, bossMinute = enemy.BossMinute, shotDelay = enemy.Slinger != null ? enemy.Slinger.ShotDelay : 0f});
         data.enemies = System.Array.FindAll(data.enemies, enemy => enemy.health > 0);
         data.gems = System.Array.ConvertAll(FindObjectsByType<XPGem>(FindObjectsSortMode.None),
             gem => (Vector2)gem.transform.position);
@@ -184,6 +198,7 @@ public class EnemySpawner : MonoBehaviour
     public void Restore(ArenaCheckpoint data)
     {
         elapsedTime = data.seconds;
+        bossesSpawned = data.ranks.Length == 6 ? Mathf.Min(2, Mathf.FloorToInt(data.seconds / 60f)) : data.bossesSpawned;
         spawnTimer = data.spawnTimer;
         difficultyTimer = data.difficultyTimer;
         currentSpawnInterval = data.interval;
@@ -200,7 +215,11 @@ public class EnemySpawner : MonoBehaviour
             Destroy(starter.gameObject);
         }
         foreach (var enemy in data.enemies)
-            Instantiate(enemyPrefab, enemy.position, Quaternion.identity).GetComponent<EnemyHealth>().RestoreHealth(enemy.health);
+        {
+            var restored = CreateEnemy(enemy.position, enemy.kind, enemy.bossMinute);
+            restored.RestoreHealth(enemy.health);
+            if (restored.Slinger != null) restored.Slinger.ShotDelay = enemy.shotDelay;
+        }
         var gemPrefab = enemyPrefab.GetComponent<EnemyHealth>().GemPrefab;
         foreach (var position in data.gems)
             Instantiate(gemPrefab, position, Quaternion.identity);

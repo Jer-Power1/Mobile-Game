@@ -66,7 +66,7 @@ public class MainMenu : MonoBehaviour
         info.fontSizeMax = 36;
         info.color = Color.white;
         info.text = "<b>Arcane Survivor</b>\nBy Jerry Power\n\n" +
-            "Survive the arena for three minutes. Drag on the left to move.\n" +
+            "Defeat the red wardens at minutes 1, 2 and 3. Drag on the left to move.\n" +
             "Your staff fires automatically. Collect blue gems to choose upgrades.\nCast pulse when your mana is full to strike nearby demons.\n\n" +
             $"One sigil per minute survived, two more for victory. Every three sigils add 5 starting HP, up to 15.\n" +
             $"Sigils: {SurvivalRunGoal.Sigils}   Ward: +{SurvivalRunGoal.WardBonus} HP\n\n" +

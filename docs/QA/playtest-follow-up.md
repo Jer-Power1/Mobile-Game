@@ -1,4 +1,4 @@
-﻿# Arcane Survivor playtest follow-up
+# Arcane Survivor playtest follow-up
 
 The November playtest workbook records a participant who found movement felt off and wanted upgrades to feel more rewarding. Those comments identify two things to retest. They do not establish the cause or the effect of the changes below.
 
@@ -23,3 +23,17 @@ Unity opened the menu and game scenes and checked the About content, dismiss but
 ## Progression and projectile checks
 
 On 1 December, two separate Unity 6000.6.0f1 Editor processes used a fresh test profile and the Game scene. The first invoked the victory path twice for the same run and verified that it awarded five sigils exactly once. It also checked that a retired Magic Bolt became inactive and that the pool returned the same object on its next request. The second process loaded the saved five sigils and verified that the player's starting health increased by five. These checks cover saving, reading after process restart and applying the reward. A physical Android relaunch remains to be tested.
+
+## Warden playtest, 2 December 2026
+
+Version 0.7.0 (Android version code 7) adds a warden at each minute mark. The three-minute timer now opens the final encounter. Victory requires all three wardens to be defeated.
+
+The Windows standalone check advanced the spawn clock to the minute boundaries and verified the first warden had 26 HP. Defeating it raised the player level immediately and preserved banked XP. A yellow slinger fired a visible shard, the orbit upgrade stopped at six blades, and a blade collision retired the shard. The checkpoint recorded the slinger, the surviving warden and the number of bosses already spawned. A separate save and relaunch check restored health, XP, upgrade ranks and arena population. Completing the run cleared the checkpoint.
+
+The ARM64 APK installed on an Android emulator. Touching Pause opened Sanctuary. Touching Save & Quit returned to the illustrated start menu with Continue run available. After a cold emulator restart, Continue run reopened the arena and the saved run counter still read one.
+
+![Sanctuary pause screen on Android](warden-pause.png)
+
+![Android start menu immediately after saving](warden-saved-menu.png)
+
+The initial balance gives each warden more health (26, 34, 42), keeps the six-blade cap, and splits bolt upgrades between fire rate and damage. Physical-handset performance and player feedback on encounter difficulty are still pending.

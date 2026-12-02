@@ -23,7 +23,6 @@ public class MagicNova : MonoBehaviour
     private void Awake()
     {
         playerStats = GetComponent<PlayerStats>();
-        spellFilter = ContactFilter2D.NoFilter();
         spellFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
         spellFilter.useTriggers = Physics2D.queriesHitTriggers;
     }

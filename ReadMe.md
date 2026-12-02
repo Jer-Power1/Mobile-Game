@@ -13,6 +13,8 @@
 4. Defeat the wardens that arrive at 1:00, 2:00 and 3:00 to reach **Victory**, or lose all health to reach **Game Over**.
 5. Use **Pause / Resume** during a run, or **Save & Quit** to return to the start menu. Choose **Continue run** there to restore the checkpoint, including after relaunch. After a run, use **Play Again** or **Main Menu**, as available.
 
+Red flasks restore up to 20 HP. Each ordinary demon has a 10% drop chance, and every warden drops one. A full-health knight leaves the flask on the field. Uncollected flasks are saved with the run. The start menu includes a persistent sound switch for music and effects.
+
 When the blue mana gauge fills, tap **Cast pulse** to hit nearby enemies. Mana recharges during active play. The gold XP gauge tracks progress toward an upgrade.
 
 Each completed minute earns one sigil, and victory earns two more. Every three lifetime sigils grant five additional starting HP, up to 15. The outcome screen shows earned sigils. The next run reads the saved ward bonus.
@@ -43,7 +45,7 @@ Passive choices include Might, Haste and Swift Boots. The knight and demons use 
 | Package name | `com.jer.rogue` |
 | Original test device | Samsung Galaxy S23 Ultra |
 
-**Build identity.** The current project settings specify version 0.7.0 and Android version code 7. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
+**Build identity.** The current project settings specify version 0.8.0 and Android version code 8. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
 
 ## Build a release APK
 
@@ -102,7 +104,7 @@ See **[KnownIssues.md](KnownIssues.md)** for the full issue list, severity, work
 
 ## AI assistance and attribution
 
-The cloister key art and six upgrade illustrations were generated for Arcane Survivor. The framed UI controls were created for its landscape layout.
+The cloister and eclipse title illustrations and upgrade artwork were generated for Arcane Survivor. The 24-second Moonfall score and 17 sound cues were synthesized for this project. The framed UI controls were created for its landscape layout.
 
 ChatGPT was used as a **development assistant** to help draft, debug and revise Unity C# scripts, propose UI layouts and enemy balancing, and structure technical documentation and reflective writing. The project owner is responsible for reviewing the resulting code, integrating it into Unity, playtesting behaviour and measuring performance. AI assistance does **not** substitute for device test evidence. Any externally sourced art, packages or code should also be credited in the final project documentation as appropriate.
 

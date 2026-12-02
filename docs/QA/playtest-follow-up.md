@@ -37,3 +37,17 @@ The ARM64 APK installed on an Android emulator. Touching Pause opened Sanctuary.
 ![Android start menu immediately after saving](warden-saved-menu.png)
 
 The initial balance gives each warden more health (26, 34, 42), keeps the six-blade cap, and splits bolt upgrades between fire rate and damage. Physical-handset performance and player feedback on encounter difficulty are still pending.
+
+
+## Eclipse playtest, 2 December 2026
+
+Unity 6000.6.0f1 on Windows ran the same separation calculation on a six-column grid of 22 enemies, spaced 0.72 units horizontally and 0.68 units vertically. Each sample represents 2,000 ticks (44,000 enemy updates). The editor used the Android build target. Each simulated tick invalidated the new position cache. The test excluded rendering, audio, physics simulation and the rest of the frame.
+
+| Crowd steering | Elapsed milliseconds per sample, in order | Median |
+| --- | --- | --- |
+| 0.7.0 | 186.7, 194.7, 170.2, 157.0, 155.6, 155.1 | 163.6 ms |
+| 0.8.0 | 44.0, 42.5, 42.8, 45.3, 46.3, 48.2 | 44.6 ms |
+
+Sampling each rigidbody position once per physics tick reduced median time in this calculation by 72.7%. The sums of squared steering outputs agreed to within 0.0001 over all 44,000 calls. Arena-wide frame time and thermal performance on the physical handset still require a matching capture.
+
+Standalone player checks loaded all 17 sound cues and the music loop, toggled the mix, confirmed a full-health player retains the flask, capped healing at maximum HP and recovered a flask from a saved run in a second process. The previous combat, save and continue checks also passed.

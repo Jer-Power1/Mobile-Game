@@ -124,6 +124,7 @@ public class SurvivalRunGoal : MonoBehaviour
             return;
 
         runFinished = true;
+        ArenaAudio.Play(won ? Cue.Win : Cue.Loss);
         ArenaCheckpoint.Clear();
 
         if (won)
@@ -338,6 +339,7 @@ public class SurvivalRunGoal : MonoBehaviour
 
     public void SaveAndQuit()
     {
+        ArenaAudio.Play(Cue.Menu);
         if (runFinished) return;
         var hp = FindAnyObjectByType<PlayerHealth>();
         var xp = hp.GetComponent<PlayerXP>();

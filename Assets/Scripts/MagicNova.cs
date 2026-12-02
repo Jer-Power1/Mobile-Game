@@ -11,6 +11,8 @@ public class MagicNova : MonoBehaviour
 
     private PlayerStats playerStats;
 
+    private readonly System.Collections.Generic.List<Collider2D> hits = new(32);
+    private ContactFilter2D spellFilter;
     private float timer;
     private bool unlocked = false;
     private int weaponLevel = 0;
@@ -21,6 +23,9 @@ public class MagicNova : MonoBehaviour
     private void Awake()
     {
         playerStats = GetComponent<PlayerStats>();
+        spellFilter = ContactFilter2D.NoFilter();
+        spellFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
+        spellFilter.useTriggers = Physics2D.queriesHitTriggers;
     }
 
     private void Update()
@@ -63,6 +68,7 @@ public class MagicNova : MonoBehaviour
     {
         if (Time.timeScale <= 0f || Mana < 100f) return;
         Mana = 0f;
+        ArenaAudio.Play(Cue.Pulse);
         FireNova(baseRadius + .35f * PulseRank, Mathf.RoundToInt((4 + PulseRank) * playerStats.DamageMultiplier));
         GameSettings.Vibrate();
     }
@@ -72,10 +78,7 @@ public class MagicNova : MonoBehaviour
         GameObject effect = Instantiate(novaEffectPrefab, transform.position, Quaternion.identity);
 
         effect.GetComponent<NovaEffect>().Setup(new Vector2(radius * 2f, radius * 2f), new Color(.2f,.9f,1f));
-        Collider2D[] hits = Physics2D.OverlapCircleAll(
-            transform.position,
-            radius
-        );
+        Physics2D.OverlapCircle(transform.position, radius, spellFilter, hits);
 
         foreach (Collider2D hit in hits)
         {
@@ -99,6 +102,7 @@ public class MagicNova : MonoBehaviour
     private float lastSide = 1f;
     private void FireLance()
     {
+        ArenaAudio.Play(Cue.Lance);
         var closest = EnemyMovement.NearestTo(transform.position, 12f);
         if (closest != null) lastSide = closest.transform.position.x < transform.position.x ? -1f : 1f;
         float length = 4f + .35f * (weaponLevel - 1);
@@ -106,7 +110,8 @@ public class MagicNova : MonoBehaviour
         var size = new Vector2(length, 1.2f + .12f * weaponLevel);
         var effect = Instantiate(novaEffectPrefab, centre, Quaternion.identity);
         effect.GetComponent<NovaEffect>().Setup(size, new Color(.95f,.25f,1f));
-        foreach (var hit in Physics2D.OverlapBoxAll(centre, size, 0f))
+        Physics2D.OverlapBox(centre, size, 0f, spellFilter, hits);
+        foreach (var hit in hits)
         {
             if (hit.TryGetComponent<HostileShot>(out var shot)) shot.Break();
             else if (hit.TryGetComponent<EnemyHealth>(out var enemy)) enemy.TakeDamage(GetCurrentDamage());

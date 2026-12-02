@@ -26,6 +26,16 @@ public class EnemyMovement : MonoBehaviour
 
     private static int nextEnemyOrder;
     private int enemyOrder;
+    private Vector2 sampledPosition;
+    private static double sampleTime = double.NaN;
+
+    private static void SamplePositions()
+    {
+        double fixedTime = Time.fixedTimeAsDouble;
+        if (sampleTime == fixedTime) return;
+        foreach (var enemy in activeEnemies) enemy.sampledPosition = enemy.rb.position;
+        sampleTime = fixedTime;
+    }
 
     public static EnemyMovement NearestTo(Vector2 position, float range)
     {
@@ -48,6 +58,7 @@ public class EnemyMovement : MonoBehaviour
     private static void ResetEnemyList()
     {
         activeEnemies.Clear();
+        sampleTime = double.NaN;
         nextEnemyOrder = 0;
     }
 
@@ -67,12 +78,14 @@ public class EnemyMovement : MonoBehaviour
         {
             enemyOrder = nextEnemyOrder++;
             activeEnemies.Add(this);
+            sampleTime = double.NaN;
         }
     }
 
     private void OnDisable()
     {
         activeEnemies.Remove(this);
+        sampleTime = double.NaN;
     }
 
     private void Start()
@@ -122,6 +135,7 @@ public class EnemyMovement : MonoBehaviour
 
     private Vector2 CalculateSeparation()
     {
+        SamplePositions();
         Vector2 separation = Vector2.zero;
 
         float radius =
@@ -133,11 +147,11 @@ public class EnemyMovement : MonoBehaviour
         {
             EnemyMovement other = activeEnemies[i];
 
-            if (other == null || other == this)
+            if (ReferenceEquals(other, this))
                 continue;
 
             Vector2 away =
-                rb.position - other.rb.position;
+                sampledPosition - other.sampledPosition;
 
             float distanceSquared =
                 away.sqrMagnitude;
@@ -160,7 +174,7 @@ public class EnemyMovement : MonoBehaviour
             float weight =
                 1f - Mathf.Clamp01(distance / radius);
 
-            separation += away.normalized * weight;
+            separation += away * (weight / distance);
         }
 
         return Vector2.ClampMagnitude(separation, 1f);

@@ -43,6 +43,7 @@ public class PlayerXP : MonoBehaviour
 
     private void LevelUp(bool bossReward = false)
     {
+        ArenaAudio.Play(Cue.Level);
         int xpCost = bossReward ? 0 : xpToNextLevel;
 
         // Spend the XP needed for this level.

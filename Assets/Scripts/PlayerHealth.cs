@@ -50,6 +50,7 @@ public class PlayerHealth : MonoBehaviour
             return;
 
         currentHealth -= damage;
+        ArenaAudio.Play(Cue.Hurt);
 
         currentHealth = Mathf.Clamp(
             currentHealth,

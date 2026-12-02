@@ -12,6 +12,7 @@ public class XPGem : MonoBehaviour
             return;
 
         playerXP.AddXP(xpValue);
+        ArenaAudio.Play(Cue.Gem);
         Destroy(gameObject);
     }
 }

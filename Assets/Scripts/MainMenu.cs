@@ -13,7 +13,52 @@ public class MainMenu : MonoBehaviour
     private void Start()
     {
         versionLabel.text = $"Version {Application.version}";
-        if (playLabel != null) playLabel.text = ArenaCheckpoint.Read() == null ? "Begin run" : "Continue run";
+        var checkpoint = ArenaCheckpoint.Read();
+        if (playLabel != null) playLabel.text = checkpoint == null ? "Begin run" : "Continue run";
+        BuildTitleControls(checkpoint);
+    }
+
+    private void BuildTitleControls(ArenaCheckpoint checkpoint)
+    {
+        Transform canvas = versionLabel.canvas.transform;
+        var info = Instantiate(versionLabel, canvas);
+        info.name = "Run details";
+        Place(info.rectTransform, .061f, .475f, .47f, .55f);
+        info.alignment = TextAlignmentOptions.MidlineLeft;
+        info.fontSizeMax = 32;
+        info.color = new Color(1f, .84f, .62f);
+        int seconds = checkpoint == null ? 0 : Mathf.FloorToInt(checkpoint.seconds);
+        info.text = checkpoint == null ? "Three wardens   /   Three minutes" :
+            $"Level {checkpoint.level}   /   {seconds / 60}:{seconds % 60:00} elapsed";
+        info.raycastTarget = false;
+
+        var original = playLabel.GetComponentInParent<Button>();
+        var sound = new GameObject("Sound", typeof(RectTransform), typeof(Image), typeof(Button));
+        var rect = (RectTransform)sound.transform;
+        rect.SetParent(canvas, false);
+        Place(rect, .06f, .105f, .215f, .193f);
+        var skin = sound.GetComponent<Image>();
+        skin.sprite = original.image.sprite;
+        skin.type = original.image.type;
+        skin.color = new Color(.26f, .35f, .40f);
+        var button = sound.GetComponent<Button>();
+        button.targetGraphic = skin;
+        var label = Instantiate(playLabel, rect);
+        label.text = ArenaAudio.SoundOn ? "Sound on" : "Sound off";
+        button.onClick.AddListener(() =>
+        {
+            ArenaAudio.Toggle();
+            label.text = ArenaAudio.SoundOn ? "Sound on" : "Sound off";
+        });
+        Place(versionLabel.rectTransform, .23f, .11f, .39f, .17f);
+        versionLabel.alignment = TextAlignmentOptions.MidlineLeft;
+    }
+
+    private static void Place(RectTransform rect, float left, float bottom, float right, float top)
+    {
+        rect.anchorMin = new Vector2(left, bottom);
+        rect.anchorMax = new Vector2(right, top);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
     }
 
     private bool loading;
@@ -22,6 +67,7 @@ public class MainMenu : MonoBehaviour
     {
         if (loading) return;
         loading = true;
+        ArenaAudio.Play(Cue.Menu);
         versionLabel.text = "Entering the arena...";
         Time.timeScale = 1f;
         try
@@ -42,6 +88,7 @@ public class MainMenu : MonoBehaviour
             CreateAboutPanel();
 
         aboutPanel.SetActive(true);
+        ArenaAudio.Play(Cue.Menu);
     }
 
     private void CreateAboutPanel()
@@ -67,7 +114,7 @@ public class MainMenu : MonoBehaviour
         info.color = Color.white;
         info.text = "<b>Arcane Survivor</b>\nBy Jerry Power\n\n" +
             "Defeat the red wardens at minutes 1, 2 and 3. Drag on the left to move.\n" +
-            "Your staff fires automatically. Collect blue gems to choose upgrades.\nCast pulse when your mana is full to strike nearby demons.\n\n" +
+            "Your staff fires automatically. Collect blue gems for upgrades and red flasks for health.\nCast pulse when your mana is full to strike nearby demons.\n\n" +
             $"One sigil per minute survived, two more for victory. Every three sigils add 5 starting HP, up to 15.\n" +
             $"Sigils: {SurvivalRunGoal.Sigils}   Ward: +{SurvivalRunGoal.WardBonus} HP\n\n" +
             $"Version {Application.version}  •  Unity {Application.unityVersion}\n" +
@@ -84,5 +131,6 @@ public class MainMenu : MonoBehaviour
     private void CloseAbout()
     {
         aboutPanel.SetActive(false);
+        ArenaAudio.Play(Cue.Menu);
     }
 }

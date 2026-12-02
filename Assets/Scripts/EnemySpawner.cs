@@ -157,6 +157,7 @@ public class EnemySpawner : MonoBehaviour
             randomDirection * spawnDistance;
 
         CreateEnemy(spawnPosition, kind, minute);
+        if (kind == DemonKind.Warden) ArenaAudio.Play(Cue.Warden);
     }
 
     private EnemyHealth CreateEnemy(Vector2 position, DemonKind kind, int minute)
@@ -184,6 +185,8 @@ public class EnemySpawner : MonoBehaviour
     public void Capture(ArenaCheckpoint data)
     {
         data.bossesSpawned = bossesSpawned;
+        data.flasks = System.Array.ConvertAll(FindObjectsByType<HealthPickup>(FindObjectsSortMode.None),
+            flask => (Vector2)flask.transform.position);
         data.spawnTimer = spawnTimer;
         data.difficultyTimer = difficultyTimer;
         data.interval = currentSpawnInterval;
@@ -221,6 +224,8 @@ public class EnemySpawner : MonoBehaviour
             if (restored.Slinger != null) restored.Slinger.ShotDelay = enemy.shotDelay;
         }
         var gemPrefab = enemyPrefab.GetComponent<EnemyHealth>().GemPrefab;
+        if (data.flasks != null)
+            foreach (var position in data.flasks) HealthPickup.Drop(position);
         foreach (var position in data.gems)
             Instantiate(gemPrefab, position, Quaternion.identity);
     }

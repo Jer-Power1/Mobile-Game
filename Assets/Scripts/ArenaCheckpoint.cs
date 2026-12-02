@@ -13,6 +13,7 @@ public class ArenaCheckpoint
     public int bossesSpawned;
     public EnemyState[] enemies;
     public Vector2[] gems;
+    public Vector2[] flasks;
 
     [Serializable]
     public struct EnemyState

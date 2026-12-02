@@ -49,6 +49,7 @@ public class EnemyHealth : MonoBehaviour
             return;
 
         currentHealth -= damage;
+        if (currentHealth > 0) ArenaAudio.Play(Cue.Hit);
 
         if (currentHealth <= 0)
         {
@@ -62,6 +63,10 @@ public class EnemyHealth : MonoBehaviour
             return;
 
         isDead = true;
+        bool boss = Kind == DemonKind.Warden;
+        ArenaAudio.Play(boss ? Cue.Boss : Cue.Death);
+        if (boss || Random.value < .10f)
+            HealthPickup.Drop((Vector2)transform.position + Vector2.right * .35f);
         if (Kind == DemonKind.Warden) FindAnyObjectByType<PlayerXP>()?.GrantBossLevel();
 
         if (xpGemPrefab != null)

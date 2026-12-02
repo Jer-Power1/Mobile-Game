@@ -61,6 +61,7 @@ public class AutoAttack : MonoBehaviour
             (target.transform.position - transform.position).normalized;
 
         Projectile bolt = boltPool.Get();
+        ArenaAudio.Play(Cue.Bolt);
         bolt.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
         bolt.gameObject.SetActive(true);
 

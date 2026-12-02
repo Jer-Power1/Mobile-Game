@@ -212,6 +212,7 @@ public class UpgradeManager : MonoBehaviour
         }
 
         ApplyUpgrade(upgrade);
+        ArenaAudio.Play(Cue.Upgrade);
 
         Debug.Log(
             $"{upgrade.upgradeName} upgraded " +

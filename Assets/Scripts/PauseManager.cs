@@ -50,6 +50,7 @@ public class PauseManager : MonoBehaviour
             return;
 
         isPaused = true;
+        ArenaAudio.Play(Cue.Menu);
 
         Time.timeScale = 0f;
 

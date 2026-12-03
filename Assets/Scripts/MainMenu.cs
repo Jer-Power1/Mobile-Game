@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
     private void Start()
     {
         versionLabel.text = $"Version {Application.version}";
-        var checkpoint = ArenaCheckpoint.Read();
+        var checkpoint = ArenaCheckpoint.Read(false);
         if (playLabel != null) playLabel.text = checkpoint == null ? "Begin run" : "Continue run";
         BuildTitleControls(checkpoint);
     }
@@ -50,7 +50,19 @@ public class MainMenu : MonoBehaviour
             ArenaAudio.Toggle();
             label.text = ArenaAudio.SoundOn ? "Sound on" : "Sound off";
         });
-        Place(versionLabel.rectTransform, .23f, .11f, .39f, .17f);
+        var endless = Instantiate(button, canvas);
+        endless.name = "EndlessButton";
+        endless.onClick = new Button.ButtonClickedEvent();
+        endless.interactable = SurvivalRunGoal.EndlessUnlocked;
+        endless.GetComponentInChildren<TMP_Text>().text = endless.interactable
+            ? (ArenaCheckpoint.Read(true) == null ? "Begin Endless" : "Continue Endless")
+            : "Endless - win the arena to unlock";
+        endless.onClick.AddListener(() => EnterArena(true));
+        Place((RectTransform)endless.transform, .06f, .246f, .38f, .335f);
+        Place((RectTransform)canvas.Find("CreditsButton"), .06f, .147f, .215f, .228f);
+        Place((RectTransform)canvas.Find("FeedbackButton"), .225f, .147f, .38f, .228f);
+        Place(rect, .06f, .045f, .215f, .125f);
+        Place(versionLabel.rectTransform, .23f, .045f, .39f, .115f);
         versionLabel.alignment = TextAlignmentOptions.MidlineLeft;
     }
 
@@ -63,9 +75,12 @@ public class MainMenu : MonoBehaviour
 
     private bool loading;
 
-    public async void PlayGame()
+    public void PlayGame() => EnterArena(false);
+
+    private async void EnterArena(bool endless)
     {
-        if (loading) return;
+        if (loading || (endless && !SurvivalRunGoal.EndlessUnlocked)) return;
+        ArenaCheckpoint.Endless = endless;
         loading = true;
         ArenaAudio.Play(Cue.Menu);
         versionLabel.text = "Entering the arena...";

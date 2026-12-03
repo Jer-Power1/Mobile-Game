@@ -80,10 +80,16 @@ public class EnemySpawner : MonoBehaviour
         difficultyTimer += Time.deltaTime;
 
         UpdateDifficultyStage();
-        int due = Mathf.Min(3, Mathf.FloorToInt(elapsedTime / 60f));
+        int minute = Mathf.FloorToInt(elapsedTime / 60f);
+        int due = ArenaCheckpoint.Endless ? minute : Mathf.Min(3, minute);
+        if (ArenaCheckpoint.Endless)
+        {
+            EnemyMovement.WaveSpeed = 1f + .08f * Mathf.Min(minute, 6);
+            currentMaxEnemies = Mathf.Min(24, currentMaxEnemies + Mathf.Max(0, minute - 2));
+        }
         while (bossesSpawned < due)
             SpawnEnemy(DemonKind.Warden, ++bossesSpawned);
-        if (elapsedTime >= 180f) return;
+        if (!ArenaCheckpoint.Endless && elapsedTime >= 180f) return;
 
         if (difficultyIncreaseEvery > 0f)
         {
@@ -161,7 +167,9 @@ public class EnemySpawner : MonoBehaviour
             (Vector2)player.position +
             randomDirection * spawnDistance;
 
-        CreateEnemy(spawnPosition, kind, minute);
+        var spawned = CreateEnemy(spawnPosition, kind, minute);
+        if (ArenaCheckpoint.Endless && kind != DemonKind.Warden)
+            spawned.ApplyEndlessHealth(Mathf.FloorToInt(elapsedTime / 60f));
         if (kind == DemonKind.Warden) ArenaAudio.Play(Cue.Warden);
     }
 
@@ -169,7 +177,8 @@ public class EnemySpawner : MonoBehaviour
     {
         var enemy = Instantiate(enemyPrefab, position, Quaternion.identity).GetComponent<EnemyHealth>();
         enemy.Configure(kind, minute);
-        if (kind == DemonKind.Warden) wardens.Add(enemy);
+
+        if (kind == DemonKind.Warden && !ArenaCheckpoint.Endless) wardens.Add(enemy);
         return enemy;
     }
 
@@ -197,7 +206,7 @@ public class EnemySpawner : MonoBehaviour
         data.interval = currentSpawnInterval;
         var active = FindObjectsByType<EnemyHealth>(FindObjectsSortMode.None);
         data.enemies = System.Array.ConvertAll(active, enemy =>
-            new ArenaCheckpoint.EnemyState {position = enemy.transform.position, health = enemy.RemainingHealth, kind = enemy.Kind, bossMinute = enemy.BossMinute, shotDelay = enemy.Slinger != null ? enemy.Slinger.ShotDelay : 0f});
+            new ArenaCheckpoint.EnemyState {position = enemy.transform.position, health = enemy.RemainingHealth, kind = enemy.Kind, bossMinute = enemy.BossMinute, endlessBonus = enemy.EndlessBonus, shotDelay = enemy.Slinger != null ? enemy.Slinger.ShotDelay : 0f});
         data.enemies = System.Array.FindAll(data.enemies, enemy => enemy.health > 0);
         data.gems = System.Array.ConvertAll(FindObjectsByType<XPGem>(FindObjectsSortMode.None),
             gem => (Vector2)gem.transform.position);
@@ -225,6 +234,7 @@ public class EnemySpawner : MonoBehaviour
         foreach (var enemy in data.enemies)
         {
             var restored = CreateEnemy(enemy.position, enemy.kind, enemy.bossMinute);
+            if (enemy.endlessBonus > 0) restored.ApplyEndlessHealth(enemy.endlessBonus);
             restored.RestoreHealth(enemy.health);
             if (restored.Slinger != null) restored.Slinger.ShotDelay = enemy.shotDelay;
         }

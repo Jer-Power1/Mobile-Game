@@ -87,6 +87,14 @@ public class EnemyHealth : MonoBehaviour
         GetComponent<Rigidbody2D>().simulated = false;
         if (Slinger != null) Slinger.enabled = false;
     }
+    public int EndlessBonus { get; private set; }
+    public void ApplyEndlessHealth(int bonus)
+    {
+        EndlessBonus = bonus;
+        maxHealth += bonus;
+        currentHealth = maxHealth;
+    }
+
     public int RemainingHealth => currentHealth;
     public GameObject GemPrefab => xpGemPrefab;
     public void RestoreHealth(int hp) => currentHealth = Mathf.Clamp(hp, 1, maxHealth);

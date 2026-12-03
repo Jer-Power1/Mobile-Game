@@ -33,6 +33,8 @@ public class SurvivalRunGoal : MonoBehaviour
     private const string TotalVictoriesKey =
         "ArcaneSurvivor_TotalVictories";
 
+    public static bool EndlessUnlocked => PlayerPrefs.GetInt(TotalVictoriesKey, 0) > 0;
+
     private const string LastResultKey =
         "ArcaneSurvivor_LastResult";
 
@@ -112,7 +114,7 @@ public class SurvivalRunGoal : MonoBehaviour
 
         UpdateObjectiveText();
 
-        if (elapsedTime >= survivalDuration && (enemySpawner == null || enemySpawner.WardensCleared))
+        if (!ArenaCheckpoint.Endless && elapsedTime >= survivalDuration && (enemySpawner == null || enemySpawner.WardensCleared))
         {
             FinishRun(true);
         }
@@ -134,7 +136,7 @@ public class SurvivalRunGoal : MonoBehaviour
 
             if (objectiveText != null)
             {
-                objectiveText.text = "SURVIVED!";
+                objectiveText.text = totalVictories == 1 ? "ENDLESS UNLOCKED" : "SURVIVED!";
             }
 
             Time.timeScale = 0f;
@@ -272,7 +274,7 @@ public class SurvivalRunGoal : MonoBehaviour
 
         if (winStatsText != null)
         {
-            winStatsText.text = statistics;
+            winStatsText.text = totalVictories == 1 ? "Endless mode unlocked!\n" + statistics : statistics;
         }
 
         if (gameOverStatsText != null)
@@ -292,7 +294,7 @@ public class SurvivalRunGoal : MonoBehaviour
         );
 
         int totalSeconds =
-            Mathf.CeilToInt(remaining);
+            ArenaCheckpoint.Endless ? Mathf.FloorToInt(elapsedTime) : Mathf.CeilToInt(remaining);
 
         if (totalSeconds == lastDisplayedSeconds)
             return;
@@ -303,6 +305,7 @@ public class SurvivalRunGoal : MonoBehaviour
         int seconds = totalSeconds % 60;
 
         objectiveText.text =
+            ArenaCheckpoint.Endless ? $"ENDLESS   /   WAVE {minutes + 1}   /   {minutes:00}:{seconds:00}" :
             totalSeconds == 0 ? "Defeat the red wardens" :
             enemySpawner == null ? $"SURVIVE  {minutes:00}:{seconds:00}" :
             $"WAVE {enemySpawner.CurrentStage}/4   {minutes:00}:{seconds:00}";

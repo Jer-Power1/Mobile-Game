@@ -1,6 +1,6 @@
 # Arcane Survivor — Known Issues and Verification Log (CA2)
 
-**Version:** Archived CA2 playtest APK reports 0.1.0, code 1. Current source settings specify 0.9.0, code 9.
+**Version:** Archived CA2 playtest APK reports 0.1.0, code 1. Current source settings specify 0.9.1, code 10.
 **Engine:** Unity 6000.6.0f1  
 **Platform:** Android  
 **Updated:** 15 November 2026

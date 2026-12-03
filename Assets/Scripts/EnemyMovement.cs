@@ -24,6 +24,7 @@ public class EnemyMovement : MonoBehaviour
     public static float WaveSpeed { get; set; } = 1f;
     private Transform player;
     private Rigidbody2D rb;
+    public Vector2 Velocity => rb.linearVelocity;
 
     private static readonly List<EnemyMovement> activeEnemies =
         new List<EnemyMovement>();

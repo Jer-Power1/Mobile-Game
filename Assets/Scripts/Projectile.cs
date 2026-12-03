@@ -4,7 +4,7 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField] private float speed = 8f;
+    [SerializeField] private float speed = 12f;
     [SerializeField] private float lifetime = 3f;
 
     [Header("Visual Rotation")]
@@ -13,6 +13,19 @@ public class Projectile : MonoBehaviour
     private Vector2 direction = Vector2.right;
     private int damage;
     private bool isSetup;
+
+    private readonly System.Collections.Generic.List<RaycastHit2D> contacts = new(12);
+    private ContactFilter2D hitFilter;
+    private float hitRadius;
+    public float Speed => speed;
+
+    private void Awake()
+    {
+        var circle = GetComponent<CircleCollider2D>();
+        hitRadius = circle.radius * Mathf.Abs(transform.lossyScale.x);
+        hitFilter.useTriggers = true;
+        hitFilter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+    }
 
     private float remainingLifetime;
     private UnityEngine.Pool.IObjectPool<Projectile> pool;
@@ -57,31 +70,34 @@ public class Projectile : MonoBehaviour
         if (!isSetup)
             return;
 
-        remainingLifetime -= Time.deltaTime;
-        if (remainingLifetime <= 0f)
+        float step = Mathf.Min(Time.deltaTime, remainingLifetime);
+        if (step <= 0f) return;
+        float distance = speed * step;
+        Vector2 origin = transform.position;
+        Physics2D.CircleCast(origin, hitRadius, direction, hitFilter, contacts, distance);
+        foreach (var contact in contacts)
         {
-            Retire();
-            return;
+            if (TryHit(contact.collider)) return;
         }
 
-        // Move in WORLD space, so rotating the sprite
-        // does not change the movement direction.
-        transform.Translate(
-            (Vector3)(direction * speed * Time.deltaTime),
-            Space.World
-        );
+        transform.position = origin + direction * distance;
+        remainingLifetime -= step;
+        if (remainingLifetime <= 0f) Retire();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (isSetup && other.TryGetComponent<HostileShot>(out var shot)) { shot.Break(); Retire(); return; }
-        EnemyHealth enemy =
-            other.GetComponent<EnemyHealth>();
+        if (isSetup) TryHit(other);
+    }
 
-        if (!isSetup || enemy == null)
-            return;
-
-        enemy.TakeDamage(damage);
+    private bool TryHit(Collider2D other)
+    {
+        if (!other.gameObject.activeInHierarchy) return false;
+        if (other.TryGetComponent<HostileShot>(out var shot)) shot.Break();
+        else if (other.TryGetComponent<EnemyHealth>(out var enemy) && enemy.RemainingHealth > 0)
+            enemy.TakeDamage(damage);
+        else return false;
         Retire();
+        return true;
     }
 }

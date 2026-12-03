@@ -57,10 +57,10 @@ public class AutoAttack : MonoBehaviour
         if (target == null)
             return;
 
-        Vector2 direction =
-            (target.transform.position - transform.position).normalized;
-
         Projectile bolt = boltPool.Get();
+        Vector2 offset = target.transform.position - transform.position;
+        float leadTime = Mathf.Min(.45f, offset.magnitude / bolt.Speed);
+        Vector2 direction = (offset + target.Velocity * leadTime).normalized;
         ArenaAudio.Play(Cue.Bolt);
         bolt.transform.SetPositionAndRotation(transform.position, Quaternion.identity);
         bolt.gameObject.SetActive(true);

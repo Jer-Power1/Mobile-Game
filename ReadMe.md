@@ -23,7 +23,7 @@ Gems accelerate toward the knight from 1.5 units away. Each of four Gem Magnet r
 
 | Upgrade | Effect |
 | --- | --- |
-| Magic Bolt | Each rank adds 12% of the starting fire rate. Every other rank adds damage. |
+| Magic Bolt | Bolts travel at 12 units per second and lead moving targets by up to 0.45 seconds. Each rank adds 12% of the starting fire rate. Every other rank adds damage. |
 | Arcane Orbit | Ranks 1 through 6 each add a sawblade. The final two ranks increase damage. |
 | Rift Lance | Fires a violet horizontal strike on the side of the nearest enemy. Ranks increase reach, width and damage. |
 | Pulse Mastery | Each of five ranks adds one base damage, 0.35 units of radius and 1.2 mana per second to the manual cyan pulse. A full recharge takes 12.5 seconds initially and about 7.1 seconds at rank five. |
@@ -45,7 +45,7 @@ Passive choices include Might, Haste and Swift Boots. The knight and demons use 
 | Package name | `com.jer.rogue` |
 | Original test device | Samsung Galaxy S23 Ultra |
 
-**Build identity.** The current project settings specify version 0.9.0 and Android version code 9. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
+**Build identity.** The current project settings specify version 0.9.1 and Android version code 10. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
 
 ## Build a release APK
 

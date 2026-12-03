@@ -51,3 +51,9 @@ Unity 6000.6.0f1 on Windows ran the same separation calculation on a six-column 
 Sampling each rigidbody position once per physics tick reduced median time in this calculation by 72.7%. The sums of squared steering outputs agreed to within 0.0001 over all 44,000 calls. Arena-wide frame time and thermal performance on the physical handset still require a matching capture.
 
 Standalone player checks loaded all 17 sound cues and the music loop, toggled the mix, confirmed a full-health player retains the flask, capped healing at maximum HP and recovered a flask from a saved run in a second process. The previous combat, save and continue checks also passed.
+
+## Encirclement playtest, 3 December 2026
+
+Sixteen basic demons began in the same formation on one side of a stationary knight in a Unity 2D physics trial. Across 50 samples from seconds 6 through 16, pairs closer than one world unit averaged 15.08 in 0.8.0 and 6.82 in 0.9.0. The average number within 1.6 units of the knight fell from 8.00 to 4.08. Enemies occupied an average of 6.48 of eight surrounding sectors in the revised trial. This measures one stationary encounter. Difficulty during a moving human playtest remains to be assessed.
+
+The standalone player applied a hit to the knight and each of the three demon types, checked the impact shader and verified restoration of their usual materials. A rank-one magnet attracted a gem starting 2.1 units away and awarded one XP. Combat, save and continue checks passed in separate player processes.

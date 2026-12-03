@@ -84,6 +84,7 @@ public class UpgradeManager : MonoBehaviour
     };
 
     public Upgrade pulse = new Upgrade { upgradeName = "Arcane Pulse", type = UpgradeType.Spell, maxLevel = 5 };
+    public Upgrade magnet = new Upgrade { upgradeName = "Gem Magnet", type = UpgradeType.Passive, maxLevel = 4 };
     private const int MaxWeapons = 3;
     private const int MaxPassives = 3;
 
@@ -164,7 +165,7 @@ public class UpgradeManager : MonoBehaviour
             might,
             haste,
             swiftBoots,
-            pulse
+            pulse, magnet
         };
 
         int weaponCount = CountOwnedWeapons();
@@ -242,7 +243,8 @@ public class UpgradeManager : MonoBehaviour
 
     private void ApplyUpgrade(Upgrade upgrade)
     {
-        if (upgrade == pulse) magicNovaWeapon.UpgradePulse();
+        if (upgrade == magnet) playerStats.GetComponent<PlayerXP>().MagnetRank = magnet.level;
+        else if (upgrade == pulse) magicNovaWeapon.UpgradePulse();
         else if (upgrade == might)
         {
             if (playerStats != null && playerStats.UpgradeMight() && arcaneOrbitWeapon != null)
@@ -301,13 +303,14 @@ public class UpgradeManager : MonoBehaviour
         if (haste.owned)
             count++;
 
+        if (magnet.owned) count++;
         if (swiftBoots.owned)
             count++;
 
         return count;
     }
 
-    private Upgrade[] OrderedUpgrades() => new[] { magicBolt, arcaneOrbit, magicNova, might, haste, swiftBoots, pulse };
+    private Upgrade[] OrderedUpgrades() => new[] { magicBolt, arcaneOrbit, magicNova, might, haste, swiftBoots, pulse, magnet };
     public int[] CaptureRanks() => System.Array.ConvertAll(OrderedUpgrades(), upgrade => upgrade.level);
     public int IconIndex(Upgrade upgrade) => System.Array.IndexOf(OrderedUpgrades(), upgrade);
 

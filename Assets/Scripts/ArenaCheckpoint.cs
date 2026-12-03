@@ -32,7 +32,7 @@ public class ArenaCheckpoint
         {
             var data = JsonUtility.FromJson<ArenaCheckpoint>(PlayerPrefs.GetString(Key));
             if (data != null && data.version == 1 && data.health > 0 && data.nextXP > 0 &&
-                (data.ranks?.Length == 6 || data.ranks?.Length == 7) && data.enemies != null && data.gems != null)
+                (data.ranks?.Length == 6 || data.ranks?.Length == 7 || data.ranks?.Length == 8) && data.enemies != null && data.gems != null)
                 return data;
         }
         catch (ArgumentException error) { Debug.LogWarning(error.Message); }

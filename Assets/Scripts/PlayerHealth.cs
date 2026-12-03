@@ -14,6 +14,7 @@ public class PlayerHealth : MonoBehaviour
 
     private float invincibilityTimer;
     private bool isDead;
+    private DamageFlash flash;
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
@@ -21,6 +22,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void Awake()
     {
+        flash = gameObject.AddComponent<DamageFlash>();
         maxHealth += SurvivalRunGoal.WardBonus;
         currentHealth = maxHealth;
     }
@@ -43,13 +45,14 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (isDead)
+        if (isDead || damage <= 0)
             return;
 
         if (invincibilityTimer > 0f)
             return;
 
         currentHealth -= damage;
+        flash.Show();
         ArenaAudio.Play(Cue.Hurt);
 
         currentHealth = Mathf.Clamp(

@@ -15,6 +15,12 @@ public class PlayerXP : MonoBehaviour
 
     private int totalXPCollected;
 
+    public static PlayerXP Collector { get; private set; }
+    public int MagnetRank { get; set; }
+    public float GrabRadius => 1.5f + .8f * MagnetRank;
+    private void OnEnable() => Collector = this;
+    private void OnDisable() { if (Collector == this) Collector = null; }
+
     public int Level => level;
     public int CurrentXP => currentXP;
     public int XPToNextLevel => xpToNextLevel;

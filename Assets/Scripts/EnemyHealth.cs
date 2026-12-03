@@ -11,6 +11,9 @@ public class EnemyHealth : MonoBehaviour
 
     private int currentHealth;
     private bool isDead;
+    private DamageFlash flash;
+
+    private void Awake() => flash = gameObject.AddComponent<DamageFlash>();
     public DemonKind Kind { get; private set; }
     public int BossMinute { get; private set; }
     public DemonSlinger Slinger { get; private set; }
@@ -25,7 +28,7 @@ public class EnemyHealth : MonoBehaviour
         maxHealth = boss ? 18 + 8 * minute : 2;
         currentHealth = maxHealth;
         transform.localScale *= boss ? 1.85f : .72f;
-        GetComponent<EnemyMovement>().Configure(boss ? .54f : .88f, boss ? .65f : 4.2f);
+        GetComponent<EnemyMovement>().Configure(boss ? .54f : .88f, boss ? .65f : 4.2f, kind);
         if (!boss) Slinger = gameObject.AddComponent<DemonSlinger>();
         ref Material palette = ref (boss ? ref redPalette : ref goldPalette);
         if (palette == null)
@@ -49,6 +52,7 @@ public class EnemyHealth : MonoBehaviour
             return;
 
         currentHealth -= damage;
+        flash.Show(currentHealth <= 0);
         if (currentHealth > 0) ArenaAudio.Play(Cue.Hit);
 
         if (currentHealth <= 0)
@@ -78,7 +82,10 @@ public class EnemyHealth : MonoBehaviour
             );
         }
 
-        Destroy(gameObject);
+        // Leave only the brief impact silhouette. Rewards and retirement happen immediately.
+        GetComponent<EnemyMovement>().enabled = false;
+        GetComponent<Rigidbody2D>().simulated = false;
+        if (Slinger != null) Slinger.enabled = false;
     }
     public int RemainingHealth => currentHealth;
     public GameObject GemPrefab => xpGemPrefab;

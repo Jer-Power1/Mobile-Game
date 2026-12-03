@@ -31,6 +31,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject gameOverPanel;
 
+    private float approachAngle;
     private float spawnTimer;
     private float difficultyTimer;
     private float elapsedTime;
@@ -46,6 +47,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void Start()
     {
+        approachAngle = Random.Range(0f, Mathf.PI * 2f);
         spawnTimer = 0f;
         difficultyTimer = 0f;
         elapsedTime = 0f;
@@ -57,6 +59,7 @@ public class EnemySpawner : MonoBehaviour
             Mathf.Max(1, maxEnemiesStage1);
 
         currentStage = 1;
+        EnemyMovement.WaveSpeed = 1f;
     }
 
     private void Update()
@@ -132,6 +135,7 @@ public class EnemySpawner : MonoBehaviour
         if (newStage != currentStage)
         {
             currentStage = newStage;
+            EnemyMovement.WaveSpeed = newStage >= 4 ? 1.2f : newStage >= 3 ? 1.1f : 1f;
 
             Debug.Log(
                 $"Difficulty Stage {currentStage} reached. " +
@@ -145,7 +149,8 @@ public class EnemySpawner : MonoBehaviour
         if (enemyPrefab == null || player == null)
             return;
 
-        float angle = Random.Range(0f, Mathf.PI * 2f);
+        approachAngle = Mathf.Repeat(approachAngle + 2.4f, Mathf.PI * 2f);
+        float angle = approachAngle + Random.Range(-.22f, .22f);
 
         Vector2 randomDirection = new Vector2(
             Mathf.Cos(angle),

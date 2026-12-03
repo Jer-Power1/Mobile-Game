@@ -13,11 +13,15 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] private float separationRadius = 1.5f;
     [SerializeField] private float separationStrength = 1.5f;
 
-    public void Configure(float speedFactor, float standOff)
+    public void Configure(float speedFactor, float standOff, DemonKind variant)
     {
+        kind = variant;
         moveSpeed *= speedFactor;
         stoppingDistance = standOff;
     }
+    private DemonKind kind;
+    private float attackCycle;
+    public static float WaveSpeed { get; set; } = 1f;
     private Transform player;
     private Rigidbody2D rb;
 
@@ -77,6 +81,7 @@ public class EnemyMovement : MonoBehaviour
         if (!activeEnemies.Contains(this))
         {
             enemyOrder = nextEnemyOrder++;
+            attackCycle = Mathf.Repeat(enemyOrder * 2.37f, 6f);
             activeEnemies.Add(this);
             sampleTime = double.NaN;
         }
@@ -119,6 +124,16 @@ public class EnemyMovement : MonoBehaviour
             chaseDirection = toPlayer / distanceToPlayer;
         }
 
+        attackCycle = Mathf.Repeat(attackCycle + Time.fixedDeltaTime, 6f);
+        Vector2 inward = toPlayer / Mathf.Max(.01f, distanceToPlayer);
+        Vector2 tangent = new Vector2(-inward.y, inward.x) * ((enemyOrder % 2 == 0) ? 1f : -1f);
+        if (kind == DemonKind.Slinger)
+            chaseDirection = inward * Mathf.Clamp(distanceToPlayer - stoppingDistance, -1f, 1f)
+                           + tangent * .55f;
+        else if (kind == DemonKind.Basic && activeEnemies.Count >= 4 && attackCycle < 3.7f)
+            chaseDirection = inward * Mathf.Clamp(distanceToPlayer - 2.8f, -1f, 1f)
+                           + tangent * .9f;
+
         Vector2 separationDirection =
             CalculateSeparation();
 
@@ -130,7 +145,7 @@ public class EnemyMovement : MonoBehaviour
             Vector2.ClampMagnitude(finalDirection, 1f);
 
         rb.linearVelocity =
-            finalDirection * moveSpeed;
+            finalDirection * moveSpeed * WaveSpeed;
     }
 
     private Vector2 CalculateSeparation()

@@ -133,6 +133,7 @@ public class LevelUpUI : MonoBehaviour
     private string GetDescription(
         UpgradeManager.Upgrade upgrade)
     {
+        if (upgrade == upgradeManager.magnet) return "Pulls XP gems from 0.8 units farther away per rank.";
         if (upgrade == upgradeManager.pulse) return "+1 damage, +0.35 radius and faster mana recharge.";
         if (upgrade == upgradeManager.magicBolt)
         {

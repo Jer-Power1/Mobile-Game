@@ -7,7 +7,7 @@ The following results apply to inspected binaries on 5 December 2026.
 | Local 0.9.0 release candidate | com.jer.rogue / 9 | Yes / 36 | Flag present | Certificate SHA-256 begins 3cf3e295 |
 | Archived 0.1.0 | com.jer.rogue / 1 | Yes / 36 | Flag absent | Certificate SHA-256 begins 60e321a8 |
 
-Android build-tools 36.0.0 aapt and apksigner supplied these results. The playtest SHA-256 is 1384b8440142937a6159704989dd5085361c34dd26099ab59c941feb6f3a4e56. Verify the final signer against CA1 before publishing. Android rejects an in-place update when the signing certificate differs.
+Android build-tools 36.0.0 aapt and apksigner supplied these results. The playtest SHA-256 is 1384b8440142937a6159704989dd5085361c34dd26099ab59c941feb6f3a4e56. The root README records a deliberate key change after CA1. Verify the final signer against the official 0.9.0 APK (current key), and document the older CA1 incompatibility. Android rejects an in-place update when the signing certificate differs.
 
 - [ ] Official package and version code above every previously installed candidate.
 - [ ] Intended release key verified, securely backed up outside the repository.

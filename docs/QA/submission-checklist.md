@@ -6,7 +6,7 @@ Week 12 Lab B gives Sunday 6 December 2026 at 23:59. Verify the posted time in t
 
 ## Final build and phone evidence
 
-- [ ] Produce the final release-signed IL2CPP ARM64 APK in `Builds/Final/`. Use the release key and a version code above previously installed builds. Disable Development Build, script debugging and profiler autoconnect. Keep keys and passwords outside Git and the submission.
+- [x] Produce the final release-signed IL2CPP ARM64 APK in `Builds/Final/`. Use the release key and a version code above previously installed builds. Disable Development Build, script debugging and profiler autoconnect. Keep keys and passwords outside Git and the submission.
 - [ ] Check the adaptive launcher icon, target API, merged permissions and matching privacy statement. About / Build Info must identify the title, version, device and build. Verify Android Back navigation, Home/background, return and safe touch targets. Review the existing “Save & Quit” label against the lecturer's no-Quit-button guidance. Its action returns to the menu.
 - [ ] Clean-install the exact APK on a phone, play a session and open About. Verify that About matches the installed package version. Capture `final-playthrough.mp4`, at most 90 seconds, on this build. Show the loop, Home, return, About and Back.
 
@@ -41,3 +41,5 @@ Teams > Mobile Game Development Online Lecture > Recap. Nov 23 covers p99 after 
 ## Preparation update
 
 The QA dossier, anonymised response CSV, [journal draft](../Journal/reflective-journal-draft.md), [six-slide PDF](../Slides/Arcane-Survivor-CA3.pdf) and [recording guide](../Slides/recording-notes.md) are now present. New handset measurements are in [performance.md](performance.md). The author should review the personal judgments in the journal. The single consented response still leaves nine to collect.
+
+Signed 0.11.0 candidate is built and its certificate matches the installed 0.9.0. See [release rehearsal](release-checklist.md) for the verified digest and manifest.

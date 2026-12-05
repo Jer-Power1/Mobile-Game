@@ -1,7 +1,7 @@
 # Issues and retests
 | Severity | Reproduction or observation | Decision / fix | Retest and status |
 |---|---|---|---|
-| Release blocker | Inspect the 0.10.0 playtest certificate and package | Produce an official release-signed build from the selected final source | Open. The 0.9.0 APK uses the official package but declares debuggable and uses a different signer from the CA1 APK |
+| Release blocker | Inspect the 0.10.0 playtest certificate and package | Produce an official release-signed build from the selected final source | Resolved for signed 0.11.0. Android verified both v2 and v3, and the certificate matches the official game installed on the S23 Ultra. See release-checklist.md |
 | High evidence risk | Compare handset p99 and thermal results for the final run | Repeat equivalent captures and record the soak and traces | Open; short handset opening samples and a Perfetto capture are available; final late-wave comparison remains open |
 | Medium gameplay | A grazing Magic Bolt could miss a moving demon | Sweep the path, slightly lead moving demons and raise bolt speed from 8 to 12 | Windows test hit the nearer of two demons once, leaving the other unharmed; phone retest pending |
 | Medium gameplay | Many melee demons converged on the same spot | Alternate circling and approach, then limit ordinary late-wave population | Fixed in the stationary trial; close pairs averaged 6.82 versus 15.08 previously |

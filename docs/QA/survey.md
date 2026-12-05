@@ -12,3 +12,16 @@ All four sessions reported successful installation and launch. All four answered
 | On a return visit one tester specifically liked the variety of enemies. | Retain the distinct melee, ranged and warden roles in the showcase. | Ask new players to identify which enemy to approach and which projectile they can destroy. |
 
 The rubric asks for at least ten genuine responses. Six more sessions reach ten submissions. Seven new people would bring the distinct tester count to ten. Treat the returning tester as one person when reporting participant counts.
+## Movement follow-up in 0.11.1
+
+Three of the four recorded sessions raised movement, with comments ranging from oversensitivity to a sluggish response. The revision starts reading a drag without waiting for Unity's extra UI drag threshold. It moves the stick's input threshold from 10% to 5.5% of its radius, then uses a gentler curve for fine positioning. At half travel the requested speed is about 36% of maximum. A full drag still delivers full speed. If the thumb goes past the rim, the base follows the excess motion, reducing the distance needed to steer back. The physics step reads the current stick value directly.
+
+### Design hypotheses for the next playtest
+
+These are developer questions derived from the implementation. They do not count as survey responses.
+
+| Possible concern | Test task | What to observe |
+|---|---|---|
+| A small correction near a gem may overshoot it. | Approach a single gem with a short drag and release beside it. | Overshoot distance and whether release stops the knight on the next physics step. |
+| A long outward drag may leave a turn feeling delayed. | Drag past the rim, then reverse while avoiding a slinger shard. | Whether the knight turns before the player has to lift and reposition their thumb. |
+| Casting Pulse with the other thumb may interrupt steering. | Keep moving in a circle while tapping and releasing Pulse three times. | Whether the movement finger retains control through each cast. |

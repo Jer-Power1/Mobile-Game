@@ -6,6 +6,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Image))]
 public class VirtualJoystick :
     MonoBehaviour,
+    IInitializePotentialDragHandler,
     IPointerDownHandler,
     IDragHandler,
     IPointerUpHandler
@@ -22,7 +23,7 @@ public class VirtualJoystick :
 
     [Header("Settings")]
     [SerializeField] private float handleRange = 65f;
-    [SerializeField] private float deadZone = 0.1f;
+    [SerializeField] private float deadZone = 0.055f;
 
     private Image touchAreaImage;
 
@@ -95,6 +96,11 @@ public class VirtualJoystick :
 
         touchAreaImage.raycastTarget =
             !IsGameplayBlocked();
+    }
+
+    public void OnInitializePotentialDrag(PointerEventData eventData)
+    {
+        eventData.useDragThreshold = false;
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -174,11 +180,14 @@ public class VirtualJoystick :
 
         float radius = Mathf.Max(1f, handleRange);
 
-        Vector2 normalized =
-            Vector2.ClampMagnitude(localPoint / radius, 1f);
+        // Let the base follow excess thumb travel so a reversal starts at the rim.
+        Vector2 displacement = Vector2.ClampMagnitude(localPoint, radius);
+        background.position += background.TransformVector(localPoint - displacement);
+        Vector2 normalized = displacement / radius;
 
         float travel = Mathf.InverseLerp(Mathf.Clamp01(deadZone), 1f, normalized.magnitude);
-        input = normalized.normalized * travel;
+        float speedFraction = travel * Mathf.Lerp(0.55f, 1f, travel);
+        input = normalized.normalized * speedFraction;
 
         handle.anchoredPosition =
             normalized * radius;

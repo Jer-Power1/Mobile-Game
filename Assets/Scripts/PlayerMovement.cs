@@ -22,7 +22,6 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private PlayerStats stats;
 
-    private Vector2 movement;
 
     private void Awake()
     {
@@ -37,23 +36,6 @@ public class PlayerMovement : MonoBehaviour
 
         rb.interpolation =
             RigidbodyInterpolation2D.Interpolate;
-    }
-
-    private void Update()
-    {
-        Vector2 keyboardInput = GetKeyboardInput();
-        Vector2 joystickInput = GetJoystickInput();
-
-        if (joystickInput.sqrMagnitude > 0f)
-        {
-            movement = joystickInput;
-        }
-        else
-        {
-            movement = keyboardInput;
-        }
-
-        movement = Vector2.ClampMagnitude(movement, 1f);
     }
 
     private Vector2 GetKeyboardInput()
@@ -106,8 +88,9 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        Vector2 velocity =
-            movement * stats.MoveSpeed;
+        Vector2 stick = GetJoystickInput();
+        Vector2 movement = stick.sqrMagnitude > 0f ? stick : GetKeyboardInput();
+        Vector2 velocity = movement * stats.MoveSpeed;
 
         Vector2 position = rb.position;
 

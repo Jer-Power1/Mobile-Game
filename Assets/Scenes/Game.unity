@@ -2329,7 +2329,7 @@ MonoBehaviour:
   pausePanel: {fileID: 1333233249}
   gameOverPanel: {fileID: 1754367485}
   handleRange: 65
-  deadZone: 0.1
+  deadZone: 0.055
 --- !u!114 &419012461
 MonoBehaviour:
   m_ObjectHideFlags: 0

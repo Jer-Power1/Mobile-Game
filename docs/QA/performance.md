@@ -1,0 +1,9 @@
+# Performance evidence
+## Samsung Galaxy S23 Ultra, Android 16
+On 15 November the Unity capture contained 2,000 positive frame durations. Mean frame time was 33.318 ms. The nearest-rank p99 was 34.243 ms (observation 1,980 after sorting). Mean GC allocation was 390.03 bytes/frame. Peak Unity used memory was 392.70 MiB. The selected frame included 28.11 ms waiting for the frame target, so attributing its full duration to enemy AI would overstate the cost. The installed APK version was not independently recorded. [Capture method and limitations](../CA2/Performance_Baseline.md)
+
+## Repeatable before/after measurement on Windows
+Unity 6000.6.0f1 ran 2,000 steering ticks for 22 enemies at fixed spacing. Six samples per version produced medians of 163.6 ms in 0.7.0 and 44.6 ms in 0.8.0 per 44,000 enemy updates. Reading each rigidbody position once per tick reduced this calculation by 72.7%. The calculation excludes rendering, audio and the remainder of the frame. A separate 16-demon test measured close pairs dropping from 15.08 to 6.82 after flanking was introduced. That result describes spacing. [Methods and individual samples](playtest-follow-up.md)
+
+## Final handset comparison still required
+Use the same handset, scene, frame target, render settings and comparable encounter for both captures. Record build identifiers, exact timestamps, ambient conditions and capture settings. Report mean and nearest-rank p99, GC bytes/frame and peak memory for both runs. If profiler attachment needs a development build, identify the instrumented build separately from the release APK. Run a 10-minute Balanced soak with overlay images at 0, 5 and 10 minutes. Include thermal level and observed changes, Perfetto frame scheduling, an AGI screenshot and slow-motion touch-to-visible frame count. Record Home/return recovery and audio. No final handset p99, thermal result, latency or device-tier benefit has yet been established.

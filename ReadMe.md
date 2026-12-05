@@ -8,7 +8,7 @@
 ## Gameplay and controls
 
 1. Choose **Begin run** from the main menu.
-2. Move the knight using the **floating virtual joystick**: touch and drag within the left portion of the screen. The joystick appears wherever the drag begins. Keyboard movement (WASD or arrow keys) is also available for Editor testing.
+2. Move the knight using the **floating virtual joystick**: touch and drag within the left portion of the screen. The joystick appears wherever the drag begins. A small drag steers slowly. At full extension the base follows excess thumb travel, so dragging back starts a turn sooner. Lifting the movement finger stops the knight. Keyboard movement (WASD or arrow keys) is also available for Editor testing.
 3. Weapons fire automatically. Defeat demons, collect the dropped blue XP gems, and choose one of the offered upgrades when levelling up.
 4. Defeat the wardens that arrive at 1:00, 2:00 and 3:00 to reach **Victory**, or lose all health to reach **Game Over**.
 5. Use **Pause / Resume** during a run, or **Save to Menu** to return to the start menu. Choose **Continue run** there to restore the checkpoint, including after relaunch. After a run, use **Play Again** or **Main Menu**, as available.
@@ -47,7 +47,7 @@ Passive choices include Might, Haste and Swift Boots. The knight and demons use 
 | Package name | `com.jer.rogue` |
 | Original test device | Samsung Galaxy S23 Ultra |
 
-**Build identity.** The current project settings specify version 0.11.0 and Android version code 12. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
+**Build identity.** The current project settings specify version 0.11.1 and Android version code 13. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
 
 On Android the game selects Low, Mid or High at launch, using reported system memory. Pause > Settings lets you cycle through Auto, Low, Mid and High. Balanced targets 30 FPS. High FPS targets 60 FPS on Mid and High and caps render scale at 0.8. Low retains its 30 FPS target. The selected mode persists across restarts. Actual frame rate depends on device and workload.
 

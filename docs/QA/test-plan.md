@@ -22,3 +22,7 @@ Historical result details and scope are in [playtest follow-up](playtest-follow-
 Package Manager confirmed the official package was initially absent. The 62,734,680-byte release APK installed successfully. Activity Manager reported a cold launch in 4,504 ms. This measures activity launch on the emulator; it does not time the first interactive handset frame. The run restored from Continue, accepted movement and Pulse, and returned to Sanctuary after Home. Save to Menu returned to the title with the saved level and timer. About displayed Jer Power, 0.11.0, emulator model, Non-development and com.jer.rogue. Android Back dismissed About.
 
 [Gameplay](../CA3/signed-emulator/signed-arena.jpg) · [After Home](../CA3/signed-emulator/signed-return.jpg) · [Saved title](../CA3/signed-emulator/signed-title.jpg) · [About](../CA3/signed-emulator/signed-about.jpg) · [After Back](../CA3/signed-emulator/signed-back.jpg)
+
+## Movement response in 0.11.1
+
+A Unity 6000.6.0f1 scene test invoked the actual floating-stick pointer handlers with the gameplay panels closed. At 4% of radius the output was zero. At 8% it was approximately 1.5% of maximum speed, at half radius approximately 36%, and beyond the rim it reached 100%. After overshooting by one additional radius, dragging back 1.5 radii produced about 36% reverse input. Releasing another pointer left that input intact. Releasing the movement pointer set it to zero. These checks measure control response. Player preference still needs a human retest.

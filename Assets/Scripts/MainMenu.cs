@@ -133,6 +133,7 @@ public class MainMenu : MonoBehaviour
             $"One sigil per minute survived, two more for victory. Every three sigils add 5 starting HP, up to 15.\n" +
             $"Sigils: {SurvivalRunGoal.Sigils}   Ward: +{SurvivalRunGoal.WardBonus} HP\n\n" +
             $"Version {Application.version}  •  Unity {Application.unityVersion}\n" +
+            $"{SystemInfo.deviceModel}  •  {(Debug.isDebugBuild ? "Development" : "Non-development")}\n" +
             $"{Application.identifier}\n\nTap to return";
     }
 

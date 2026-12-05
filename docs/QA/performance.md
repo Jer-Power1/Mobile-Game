@@ -34,3 +34,7 @@ The on-screen overlay read 30 FPS and 33.3 ms average at all three checkpoints. 
 
 ## Final candidate comparison still required
 Use the same handset, scene, frame target, render settings and comparable encounter for both captures. Record build identifiers, exact timestamps, ambient conditions and capture settings. Report mean and nearest-rank p99, GC bytes/frame and peak memory for both runs. If profiler attachment needs a development build, identify the instrumented build separately from the release APK. Run a 10-minute Balanced soak with overlay images at 0, 5 and 10 minutes. Include thermal level and observed changes, Perfetto frame scheduling, an AGI screenshot and slow-motion touch-to-visible frame count. Record Home/return recovery and audio. The existing measurements concern earlier playtests. The final APK still needs a comparable late-wave capture, GC measurement, AGI evidence and an input-latency measurement.
+
+## Quality controls on the signed candidate
+
+On the Android 17 emulator, Auto selected Mid. Balanced requested 30 FPS at scale 0.90. Low kept a 30 FPS target at 0.75 scale in both modes. Mid and High requested 60 FPS at 0.80 scale when High FPS was selected. Returning to Auto and Balanced restored Mid, 30 FPS and scale 0.90. These values verify the requested settings, rather than achieved frame rate. [Telemetry](../CA3/signed-emulator/mode-results.txt) · [Low](../CA3/signed-emulator/low-highfps.jpg) · [Mid](../CA3/signed-emulator/mid-highfps.jpg) · [High](../CA3/signed-emulator/high-highfps.jpg)

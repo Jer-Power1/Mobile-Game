@@ -16,3 +16,9 @@
 | Ten-minute soak and input latency | Final APK / physical handset | Compare against declared frame target and record actual response | Pending; see performance.md |
 
 Historical result details and scope are in [playtest follow-up](playtest-follow-up.md). For each handset retest record the date, phone, OS, APK identifier, result, and evidence filename.
+
+## Signed 0.11.0 on a fresh Android 17 emulator
+
+Package Manager confirmed the official package was initially absent. The 62,734,680-byte release APK installed successfully. Activity Manager reported a cold launch in 4,504 ms. This measures activity launch on the emulator; it does not time the first interactive handset frame. The run restored from Continue, accepted movement and Pulse, and returned to Sanctuary after Home. Save to Menu returned to the title with the saved level and timer. About displayed Jer Power, 0.11.0, emulator model, Non-development and com.jer.rogue. Android Back dismissed About.
+
+[Gameplay](../CA3/signed-emulator/signed-arena.jpg) · [After Home](../CA3/signed-emulator/signed-return.jpg) · [Saved title](../CA3/signed-emulator/signed-title.jpg) · [About](../CA3/signed-emulator/signed-about.jpg) · [After Back](../CA3/signed-emulator/signed-back.jpg)

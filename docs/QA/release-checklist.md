@@ -13,8 +13,8 @@ Android build-tools 36.0.0 aapt and apksigner supplied these results. The playte
 - [x] Official package and version code above every previously installed candidate.
 - [ ] Intended release key verified, securely backed up outside the repository.
 - [x] Development Build, autoconnect, script debugging and debug capture disabled. Verify the built manifest.
-- [ ] Back and Home tested. Menu action makes its destination clear.
-- [ ] About shows the actual version, device and build identity.
+- [x] Back and Home tested on the signed APK in the Android emulator. Menu action makes its destination clear.
+- [x] About in the signed APK on the Android emulator shows the actual version, device and build identity.
 - [x] Merged permissions reviewed against the privacy statement.
 - [x] Target API and ARM64/IL2CPP verified on the final artifact.
 - [ ] Adaptive launcher foreground/background checked on the phone home screen.

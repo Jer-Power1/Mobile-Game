@@ -1,0 +1,7 @@
+perf_mode tier=Mid target=30 scale=0.90
+perf_mode tier=Low target=30 scale=0.75
+perf_mode tier=Low target=30 scale=0.75
+perf_mode tier=Mid target=60 scale=0.80
+perf_mode tier=High target=60 scale=0.80
+perf_mode tier=Mid target=60 scale=0.80
+perf_mode tier=Mid target=30 scale=0.90

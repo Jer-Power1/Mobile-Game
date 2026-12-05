@@ -48,6 +48,7 @@ public class Telemetry : MonoBehaviour
                 "session_start",
                 "session_id=" + sessionId +
                 " app_version=" + Application.version +
+                " tier=" + DeviceTier.CurrentName +
                 " device_model=" +
                 SystemInfo.deviceModel.Replace(" ", "_") +
                 " operating_system=" +

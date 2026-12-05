@@ -60,6 +60,7 @@ public class PerformanceOverlay : MonoBehaviour
             : "N/A";
 
         performanceText.text =
+            $"{DeviceTier.CurrentName} / {Application.targetFrameRate} fps target\n" +
             $"FPS: {fps:F0}\n" +
             $"Avg Frame: {averageFrameMs:F1} ms\n" +
             $"Worst Frame: {worstFrameMs:F1} ms\n" +

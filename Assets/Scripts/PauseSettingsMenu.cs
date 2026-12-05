@@ -16,6 +16,17 @@ public class PauseSettingsMenu : MonoBehaviour
 
     private void Awake()
     {
+        if (settingsPanel != null)
+        {
+            var template = settingsPanel.transform.Find("TestHapticsButton")?.GetComponent<Button>();
+            if (template != null)
+            {
+                AddPerformanceButton(template, "Tier", .04f, .29f, DeviceTier.NextTier,
+                    () => $"Tier: {DeviceTier.OverrideName} ({DeviceTier.CurrentName})");
+                AddPerformanceButton(template, "Frame rate", .71f, .96f, DeviceTier.ToggleFrameRate,
+                    () => DeviceTier.HighFPS ? "High FPS" : "Balanced");
+            }
+        }
         if (hapticsToggle != null)
         {
             hapticsToggle.onValueChanged.AddListener(
@@ -29,6 +40,21 @@ public class PauseSettingsMenu : MonoBehaviour
                 OnFPSChanged
             );
         }
+    }
+
+    private static void AddPerformanceButton(Button template, string title, float left, float right,
+        UnityEngine.Events.UnityAction changeSetting, System.Func<string> caption)
+    {
+        Button button = Instantiate(template, template.transform.parent);
+        button.name = title;
+        button.onClick = new Button.ButtonClickedEvent();
+        var bounds = (RectTransform)button.transform;
+        bounds.anchorMin = new Vector2(left, .31f);
+        bounds.anchorMax = new Vector2(right, .42f);
+        bounds.offsetMin = bounds.offsetMax = Vector2.zero;
+        var label = button.GetComponentInChildren<TMPro.TMP_Text>();
+        label.text = caption();
+        button.onClick.AddListener(() => { changeSetting(); label.text = caption(); });
     }
 
     private void OnEnable()

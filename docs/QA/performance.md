@@ -5,5 +5,24 @@ On 15 November the Unity capture contained 2,000 positive frame durations. Mean 
 ## Repeatable before/after measurement on Windows
 Unity 6000.6.0f1 ran 2,000 steering ticks for 22 enemies at fixed spacing. Six samples per version produced medians of 163.6 ms in 0.7.0 and 44.6 ms in 0.8.0 per 44,000 enemy updates. Reading each rigidbody position once per tick reduced this calculation by 72.7%. The calculation excludes rendering, audio and the remainder of the frame. A separate 16-demon test measured close pairs dropping from 15.08 to 6.82 after flanking was introduced. That result describes spacing. [Methods and individual samples](playtest-follow-up.md)
 
-## Final handset comparison still required
-Use the same handset, scene, frame target, render settings and comparable encounter for both captures. Record build identifiers, exact timestamps, ambient conditions and capture settings. Report mean and nearest-rank p99, GC bytes/frame and peak memory for both runs. If profiler attachment needs a development build, identify the instrumented build separately from the release APK. Run a 10-minute Balanced soak with overlay images at 0, 5 and 10 minutes. Include thermal level and observed changes, Perfetto frame scheduling, an AGI screenshot and slow-motion touch-to-visible frame count. Record Home/return recovery and audio. No final handset p99, thermal result, latency or device-tier benefit has yet been established.
+## Handset comparison, 5 December
+
+The same Galaxy S23 Ultra (SM-S918B, Android 16) ran the ARM64 playtest APKs in sequence. Each was force-stopped, installed using the separate playtest ID, launched, and given the same opening tap. Nine overlapping SurfaceFlinger latency snapshots from the Unity SurfaceView were deduplicated by actual presentation timestamp. Adjacent timestamps gave the following intervals. p99 uses nearest rank. The history includes frames that precede the first poll, and random spawns were unrestricted.
+
+| Playtest | Intervals | Mean interval | p99 interval |
+|---|---:|---:|---:|
+| 0.7.0 | 316 | 33.438 ms | 33.349 ms |
+| 0.8.0 | 316 | 33.545 ms | 33.348 ms |
+
+The difference in p99 was about one microsecond. This short opening measured essentially the same presentation cadence. It does not isolate the steering change or measure Unity CPU time, GC or thermal headroom. The two p99 values resemble the 30 FPS frame budget. Longer outliers can raise the mean above p99. [Raw presentation intervals](../CA3/handset/opening-frame-intervals.csv)
+
+## Perfetto on the S23 Ultra
+
+A separate 19.98-second scheduler, frequency and graphics trace covered playtest 0.10.0 during the opening arena. Perfetto Trace Processor summed positive scheduled slices by game thread. The main Unity thread received 2,187.91 ms across 1,951 slices. The graphics worker received 1,650.47 ms across 3,011 slices. These are CPU execution times accumulated over the trace. A thread can also wait between slices. The image plots the quarter-second window beginning five seconds into the trace. The original system-wide trace is retained privately.
+
+![Unity thread scheduling in Perfetto](../CA3/handset/perfetto-game-threads.png)
+
+[Thread totals](../CA3/handset/game-scheduling.csv) · [Plot data](../CA3/handset/trace-window.csv)
+
+## Final candidate comparison still required
+Use the same handset, scene, frame target, render settings and comparable encounter for both captures. Record build identifiers, exact timestamps, ambient conditions and capture settings. Report mean and nearest-rank p99, GC bytes/frame and peak memory for both runs. If profiler attachment needs a development build, identify the instrumented build separately from the release APK. Run a 10-minute Balanced soak with overlay images at 0, 5 and 10 minutes. Include thermal level and observed changes, Perfetto frame scheduling, an AGI screenshot and slow-motion touch-to-visible frame count. Record Home/return recovery and audio. The existing measurements concern earlier playtests. The final APK still needs a comparable late-wave capture, GC measurement, AGI evidence and an input-latency measurement.

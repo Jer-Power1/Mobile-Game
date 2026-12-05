@@ -1,0 +1,13 @@
+game_thread,scheduled_slices,cpu_ms
+Unity Main Thre,1951,2187.91
+UnityGfxDeviceW,3011,1650.47
+.rogue.playtest,1454,518.47
+Thread-10,1964,379.97
+Thread-8,913,247.99
+Job.Worker 1,4559,225.32
+Job.Worker 2,4515,223.29
+binder:29126_2,454,170.9
+Job.Worker 3,3377,146.85
+binder:29126_1,244,106.07
+FMOD stream thr,1983,104.17
+AudioTrack,1049,103.26

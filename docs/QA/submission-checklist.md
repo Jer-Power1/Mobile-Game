@@ -21,7 +21,7 @@ Week 12 Lab B gives Sunday 6 December 2026 at 23:59. Verify the posted time in t
 ## Journal, slides and recordings
 
 - [ ] `docs/Journal/` contains a 1,500–2,000-word reflection. Include a decision timeline, pivots or cuts, one or two technical deep dives, before/after performance measurements, AI use and corrections, and Harvard references. Use Jer's actual experience and distinguish desktop, emulator and phone evidence.
-- [ ] `docs/Slides/` contains five to six slides exported to PDF. Cover pitch and intended feeling, loop diagram, polished content, performance and thermals, hard problems, lessons and what to cut earlier.
+- [x] `docs/Slides/` contains five to six slides exported to PDF. Cover pitch and intended feeling, loop diagram, polished content, performance and thermals, hard problems, lessons and what to cut earlier.
 - [ ] Record a narrated MP4 showcase. Start phone footage by 1:30. Show an upgrade paying off, Home/return and About. Show pooling and device tiers with evidence, p99 before/after, soak, trace and thermal overlay. The Dec 2 lecture adds a code walkthrough explaining architecture, decisions and a difficult fix. Aim for about ten minutes for slides and gameplay and keep the entire showcase within twenty. Inspect playback and audio from start to finish.
 - [ ] Check root README build steps, target devices and controls, plus `docs/privacy-statement.md`. Ensure links work from the release tag.
 
@@ -37,3 +37,7 @@ The public 0.10.0 playtest contains an APK and source ZIP. It uses the test pack
 ## Source trail
 
 Teams > Mobile Game Development Online Lecture > Recap. Nov 23 covers p99 after heat, input latency and reliable resume. Nov 25 showed no transcript; its shared deck concerns fixes, retests and the QA pack. Nov 30 covers final signed-build rehearsal. Dec 2 covers the showcase, code walkthrough, AI disclosure and Harvard citations. The Dec 2 chat attachment W12-LabB-LabSheet.md gives the marking split, routes, files and short capture. The Week 7B and Week 9A downloaded lab sheets give the soak and device-tier procedures. This audit used CA3-specific recording excerpts and course materials.
+
+## Preparation update
+
+The QA dossier, anonymised response CSV, [journal draft](../Journal/reflective-journal-draft.md), [six-slide PDF](../Slides/Arcane-Survivor-CA3.pdf) and [recording guide](../Slides/recording-notes.md) are now present. New handset measurements are in [performance.md](performance.md). The author should review the personal judgments in the journal. The single consented response still leaves nine to collect.

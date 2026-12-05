@@ -8,6 +8,7 @@
 | Save a damaged run, terminate and continue in a fresh process | Windows standalone, 0.10.0 | HP, resources, ranks, flasks and arena state restored; run counted once | Passed save and continue |
 | Win the arena, enter Endless, reach minute four and reload | Windows standalone, 0.10.0 | Unlock persists; separate checkpoint retains four spawned wardens | Passed Endless regression |
 | Pause by touch, save and cold-restart emulator | Android emulator, 0.7.0 | Continue returns to saved arena | Passed on earlier build; repeat with final APK |
+| Home and relaunch the playtest activity during an arena | Galaxy S23 Ultra, Android 16, 0.10.0 | Game returns paused | Arena before Home and Sanctuary on return verified from the screenshots. Audio and timer behaviour were not instrumented. [Before](../CA3/handset/phone-arena.jpg) · [after](../CA3/handset/phone-resume.jpg) |
 | Clean install, cold launch, warm launch, full arena and About/Back | Final APK / physical handset | Build info matches, victory reachable, Android navigation works | Pending |
 | Home/return, notification shade, interruption and lock/unlock | Final APK / physical handset | Audio returns once, timers and state remain consistent | Pending |
 | Rotate both landscape directions; test small movements near cutout | Final APK / physical handset | Controls reachable, UI unclipped, joystick releases | Pending |

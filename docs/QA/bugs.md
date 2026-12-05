@@ -2,10 +2,10 @@
 | Severity | Reproduction or observation | Decision / fix | Retest and status |
 |---|---|---|---|
 | Release blocker | Inspect the 0.10.0 playtest certificate and package | Produce an official release-signed build from the selected final source | Open. The 0.9.0 APK uses the official package but declares debuggable and uses a different signer from the CA1 APK |
-| High evidence risk | Compare handset p99 and thermal results for the final run | Repeat equivalent captures and record the soak and traces | Open; only the November phone baseline is documented |
+| High evidence risk | Compare handset p99 and thermal results for the final run | Repeat equivalent captures and record the soak and traces | Open; short handset opening samples and a Perfetto capture are available; final late-wave comparison remains open |
 | Medium gameplay | A grazing Magic Bolt could miss a moving demon | Sweep the path, slightly lead moving demons and raise bolt speed from 8 to 12 | Windows test hit the nearer of two demons once, leaving the other unharmed; phone retest pending |
 | Medium gameplay | Many melee demons converged on the same spot | Alternate circling and approach, then limit ordinary late-wave population | Fixed in the stationary trial; close pairs averaged 6.82 versus 15.08 previously |
 | Medium UX | One respondent reported awkward movement and weak upgrade feedback | Remap joystick dead zone; show upgrade and level, update orbit visuals and play reward cues | Implemented; perceived improvement awaits participant retest |
-| Low UX | Pause action reads Save & Quit but returns to title | Use an explicit return-to-menu label in the release | Check final APK by touch |
+| Low UX | Pause action reads Save & Quit but returns to title | Changed the pause action to Save to Menu in source | Check final APK by touch |
 
 Severity is a preparation assessment. Record any blocker discovered on the final handset build before hand-in.

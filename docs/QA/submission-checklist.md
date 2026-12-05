@@ -1,0 +1,39 @@
+# Arcane Survivor CA3 submission checklist
+
+Jer Power · mobile game development · checked 5 December 2026
+
+Week 12 Lab B gives Sunday 6 December 2026 at 23:59. Verify the posted time in the CA3 Moodle assignment. Each box below stays open until the exact final artifact or handset result is verified.
+
+## Final build and phone evidence
+
+- [ ] Produce the final release-signed IL2CPP ARM64 APK in `Builds/Final/`. Use the release key and a version code above previously installed builds. Disable Development Build, script debugging and profiler autoconnect. Keep keys and passwords outside Git and the submission.
+- [ ] Check the adaptive launcher icon, target API, merged permissions and matching privacy statement. About / Build Info must identify the title, version, device and build. Verify Android Back navigation, Home/background, return and safe touch targets. Review the existing “Save & Quit” label against the lecturer's no-Quit-button guidance. Its action returns to the menu.
+- [ ] Clean-install the exact APK on a phone, play a session and open About. Verify that About matches the installed package version. Capture `final-playthrough.mp4`, at most 90 seconds, on this build. Show the loop, Home, return, About and Back.
+
+## QA evidence and performance
+
+- [ ] `docs/QA/test-plan.md` records device, build, conditions, expected and observed results. Cover cold/warm start, offline, rotation, battery saver, low RAM where testable, Home/return, notifications, screen lock and interruptions. Verify state, audio and single timers after resume.
+- [ ] `docs/QA/performance.md` reports comparable handset measurements before and after a named change. Include target frame rate, mean and p99 frame time, memory, GC per frame, thermal response, touch-to-visible latency in frames and resume results. Run the 10-minute Balanced soak; capture the overlay at 0, 5 and 10 minutes. Include Perfetto and AGI screenshots or links under `docs/CA3/`. Record device, settings, encounter and build so the comparison can be repeated.
+- [ ] `docs/QA/bugs.md` ranks issues by severity and records reproduction, resolution, retest and outstanding workarounds. A blocker caps prototype marks.
+- [ ] `docs/QA/survey.md` and the raw survey CSV support at least ten genuine responses. Distil three to five insights and link each to a change or reasoned decision. Remove identifying information before publishing publicly.
+- [ ] `docs/QA/release-checklist.md` records the eight Week 12 release checks and their results. Complete this submission checklist separately.
+
+## Journal, slides and recordings
+
+- [ ] `docs/Journal/` contains a 1,500–2,000-word reflection. Include a decision timeline, pivots or cuts, one or two technical deep dives, before/after performance measurements, AI use and corrections, and Harvard references. Use Jer's actual experience and distinguish desktop, emulator and phone evidence.
+- [ ] `docs/Slides/` contains five to six slides exported to PDF. Cover pitch and intended feeling, loop diagram, polished content, performance and thermals, hard problems, lessons and what to cut earlier.
+- [ ] Record a narrated MP4 showcase. Start phone footage by 1:30. Show an upgrade paying off, Home/return and About. Show pooling and device tiers with evidence, p99 before/after, soak, trace and thermal overlay. The Dec 2 lecture adds a code walkthrough explaining architecture, decisions and a difficult fix. Aim for about ten minutes for slides and gameplay and keep the entire showcase within twenty. Inspect playback and audio from start to finish.
+- [ ] Check root README build steps, target devices and controls, plus `docs/privacy-statement.md`. Ensure links work from the release tag.
+
+## Hand-in
+
+- [ ] Route 1: upload one complete ZIP to Moodle if it fits the assignment limit. Route 2: keep build binaries out of Git history, commit final documentation and publish a public GitHub Release tagged exactly `v1.0-CA3`. Attach the final signed APK, short capture and narrated showcase. Open the release signed out and test all three downloads.
+- [ ] For Route 2 put the release-page URL in plain text, e.g. `CA3-link.txt`, and upload that file to Moodle. Verify Moodle records the submission before the deadline.
+
+## Evidence already available and gaps
+
+The public 0.10.0 playtest contains an APK and source ZIP. It uses the test package and certificate. A separately named 0.9.0 release APK is present locally; its filename alone does not establish signing or equivalence to 0.10.0. The existing CA2 phone baseline, desktop before/after crowd benchmark, emulator save/resume checks and automated combat checks can support the report when labelled accurately. The tracked response workbook has two worksheet rows including the header. Look for the latest Forms export before concluding how many responses exist. The final-named QA pack, journal, slide PDF, videos and final tag were not in the tracked project during this review.
+
+## Source trail
+
+Teams > Mobile Game Development Online Lecture > Recap. Nov 23 covers p99 after heat, input latency and reliable resume. Nov 25 showed no transcript; its shared deck concerns fixes, retests and the QA pack. Nov 30 covers final signed-build rehearsal. Dec 2 covers the showcase, code walkthrough, AI disclosure and Harvard citations. The Dec 2 chat attachment W12-LabB-LabSheet.md gives the marking split, routes, files and short capture. The Week 7B and Week 9A downloaded lab sheets give the soak and device-tier procedures. This audit used CA3-specific recording excerpts and course materials.

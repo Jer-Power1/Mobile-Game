@@ -24,5 +24,13 @@ A separate 19.98-second scheduler, frequency and graphics trace covered playtest
 
 [Thread totals](../CA3/handset/game-scheduling.csv) · [Plot data](../CA3/handset/trace-window.csv)
 
+## Ten-minute arena rehearsal
+
+The repeat ran 601.1 seconds in the 0.10.0 playtest on the USB-connected S23 Ultra. The test alternated movement and Pulse inputs. Captures show the opening wave, then the encounter with surviving wardens. The app was in the foreground at each sample. An earlier interrupted run was excluded. Battery temperature started at 23.7 °C and ended at 24.7 °C (range 23.7–24.7 °C). Android reported thermal status 0 across 22 readings. Battery temperature is measured by the battery sensor. The Android status is system-wide and was sampled roughly every thirty seconds. This build predates the named Balanced mode and the later quality tiers.
+
+The on-screen overlay read 30 FPS and 33.3 ms average at all three checkpoints. Its short-window worst frame was 33.4, 33.4 and 33.3 ms. The Unity allocated-memory counter read 167, 175 and 176 MiB respectively. These three snapshots cannot establish a ten-minute p99 or a memory leak.
+
+[Start](../CA3/handset/soak-0.jpg) · [Five minutes](../CA3/handset/soak-300.jpg) · [Ten minutes](../CA3/handset/soak-600.jpg) · [Thermal samples](../CA3/handset/soak-temperature.csv)
+
 ## Final candidate comparison still required
 Use the same handset, scene, frame target, render settings and comparable encounter for both captures. Record build identifiers, exact timestamps, ambient conditions and capture settings. Report mean and nearest-rank p99, GC bytes/frame and peak memory for both runs. If profiler attachment needs a development build, identify the instrumented build separately from the release APK. Run a 10-minute Balanced soak with overlay images at 0, 5 and 10 minutes. Include thermal level and observed changes, Perfetto frame scheduling, an AGI screenshot and slow-motion touch-to-visible frame count. Record Home/return recovery and audio. The existing measurements concern earlier playtests. The final APK still needs a comparable late-wave capture, GC measurement, AGI evidence and an input-latency measurement.

@@ -42,16 +42,16 @@ Teams > Mobile Game Development Online Lecture > Recap. Nov 23 covers p99 after 
 
 The QA dossier, anonymised response CSV, [journal draft](../Journal/reflective-journal-draft.md), [six-slide PDF](../Slides/Arcane-Survivor-CA3.pdf) and [recording guide](../Slides/recording-notes.md) are now present. New handset measurements are in [performance.md](performance.md). The author should review the personal judgments in the journal. The updated survey contains four consented sessions from three people.
 
-Signed 0.11.0 candidate is built and its certificate matches the installed 0.9.0. See [release rehearsal](release-checklist.md) for the verified digest and manifest.
+Signed 0.11.1 candidate is built and its certificate matches the installed 0.9.0. See [release rehearsal](release-checklist.md) for the verified digest and manifest.
 
 ## Marking rubric audit
 
 | Criterion | Weight | Evidence a marker can inspect | Remaining evidence |
 |---|---:|---|---|
-| Playable prototype | 40% | Signed ARM64 APK, three wardens, persistence, Endless unlock, six-blade Orbit, audio and visual feedback. [Combat and restart tests](playtest-follow-up.md) | Demonstrate the complete loop and save/return on the signed build. Verify touch controls on the handset. |
+| Playable prototype | 40% | Signed ARM64 APK, three wardens, persistence, Endless unlock, six-blade Orbit, audio and visual feedback. [Combat and restart tests](playtest-follow-up.md) | Signed handset gameplay, controls and Home/save return were verified. Show an upgrade payoff and a warden in the narrated showcase. |
 | Performance and device readiness | 20% | [Frame samples, crowd benchmark, Perfetto and ten-minute S23 Ultra soak](performance.md). The two opening phone p99 results were nearly identical. | Signed-build Balanced soak, matched late-wave capture with GC, touch latency and AGI evidence. |
 | QA and player feedback | 15% | [Test matrix](test-plan.md), [severity and retest register](bugs.md), [release checks](release-checklist.md), [survey findings](survey.md) and anonymised CSV. | Four genuine responses from three people are available against ten required. Additional participant feedback and a retest of the subjective changes are outstanding. |
 | Reflective journal | 15% | [Reflective journal](../Journal/reflective-journal-draft.md), covering design choices, checkpoint and steering decisions, measurements, AI assistance and references. | Jer should verify the first-person account and the proposed decision to defer Endless before submitting. |
-| Showcase and presentation | 10% | [Six-slide PDF](../Slides/Arcane-Survivor-CA3.pdf) and [timed recording guide](../Slides/recording-notes.md). | Narrated showcase with early phone footage and code walkthrough, plus a separate signed-build handset recording of at most 90 seconds. |
+| Showcase and presentation | 10% | [Six-slide PDF](../Slides/Arcane-Survivor-CA3.pdf) and [timed recording guide](../Slides/recording-notes.md). | The separate 32.93-second signed-build handset recording is complete. Narrated showcase with early phone footage and a code walkthrough remains. |
 
 Before hand-in, test the exact download as a marker. For the GitHub route, open the public release signed out, check the APK and both videos, then submit the release link through Moodle.

@@ -38,3 +38,14 @@ Use the same handset, scene, frame target, render settings and comparable encoun
 ## Quality controls on the signed candidate
 
 On the Android 17 emulator, Auto selected Mid. Balanced requested 30 FPS at scale 0.90. Low kept a 30 FPS target at 0.75 scale in both modes. Mid and High requested 60 FPS at 0.80 scale when High FPS was selected. Returning to Auto and Balanced restored Mid, 30 FPS and scale 0.90. These values verify the requested settings, rather than achieved frame rate. [Telemetry](../CA3/signed-emulator/mode-results.txt) · [Low](../CA3/signed-emulator/low-highfps.jpg) · [Mid](../CA3/signed-emulator/mid-highfps.jpg) · [High](../CA3/signed-emulator/high-highfps.jpg)
+
+## Signed joystick builds on the Galaxy S23 Ultra
+
+The same S23 Ultra ran eight short scripted drags in the opening arena on each official APK. SurfaceFlinger actual presentation times from the game surface were deduplicated; adjacent timestamps after the pre-test cutoff gave frame intervals. Both runs used the same input sequence. Enemy spawns were random. These numbers measure screen presentation cadence during steering. Pointer-to-display latency and player preference need separate tests.
+
+| Build | Intervals | Mean (ms) | Nearest-rank p99 (ms) |
+|---|---:|---:|---:|
+| [0.11.0](../CA3/handset/movement-0.11.1/0.11.0-frames.csv) | 272 | 33.334 | 33.348 |
+| [0.11.1](../CA3/handset/movement-0.11.1/0.11.1-frames.csv) | 252 | 33.333 | 33.345 |
+
+Both builds presented at roughly the 30 FPS budget during these samples. The joystick revision changes thumb response; these measurements provide no evidence of a meaningful frame-pacing difference.

@@ -3,6 +3,7 @@ The following results apply to inspected binaries on 5 December 2026.
 
 | APK | Package / version code | ARM64 / target API | Debuggable | Signer |
 |---|---|---|---|---|
+| Signed 0.11.1 candidate | com.jer.rogue / 13 | Yes / 36 | Flag absent | Same release certificate as installed 0.9.0 and 0.11.0 |
 | Signed 0.11.0 candidate | com.jer.rogue / 12 | Yes / 36 | Flag absent | Matches installed official 0.9.0, SHA-256 begins 3cf3e295 |
 | 0.10.0 playtest | com.jer.rogue.playtest / 11 | Yes / 36 | Flag absent | Android Debug |
 | Local 0.9.0 release candidate | com.jer.rogue / 9 | Yes / 36 | Flag present | Certificate SHA-256 begins 3cf3e295 |
@@ -24,3 +25,7 @@ Follow with a clean install, full session and final capture. Use the exact same 
 ## Signed candidate
 
 `Builds/Final/ArcaneSurvivor-0.11.0-release-arm64.apk` is 62,734,680 bytes. SHA-256 `954aa056e4bc42de9094008c448c6622bb18fef5db62c53741cad94e1c1bd5de`. Android build-tools verified both v2 and v3 signatures. Signer SHA-256 `3cf3e295111577dd49b5eeaeed5a12aa364e803e5e7524544335bd6ab61986b3` matches the installed official 0.9.0 APK on the S23 Ultra. Package `com.jer.rogue`, version code 12, min API 26, target 36 and ARM64. Unity built both scenes using IL2CPP with no development, profiler or debugging options. Final APK manifest inspection found no debuggable flag.
+
+## Movement release candidate, 6 December
+
+`Builds/Final/ArcaneSurvivor-0.11.1-release-arm64.apk` is 62,738,776 bytes. SHA-256 `9a20b4be654a66cbbab4517599a3516037c27193c2ffdda335e840c879650f15`. Android v2/v3 verification passed. Certificate SHA-256 starts with `3cf3e295`. This is the official ARM64 package, version code 13. The S23 accepted it as an update and ran the signed-build short capture.

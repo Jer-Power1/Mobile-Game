@@ -26,3 +26,9 @@ Package Manager confirmed the official package was initially absent. The 62,734,
 ## Movement response in 0.11.1
 
 A Unity 6000.6.0f1 scene test invoked the actual floating-stick pointer handlers with the gameplay panels closed. At 4% of radius the output was zero. At 8% it was approximately 1.5% of maximum speed, at half radius approximately 36%, and beyond the rim it reached 100%. After overshooting by one additional radius, dragging back 1.5 radii produced about 36% reverse input. Releasing another pointer left that input intact. Releasing the movement pointer set it to zero. These checks measure control response. Player preference still needs a human retest.
+
+## Signed 0.11.1 handset checks, 6 December
+
+The official signed APK installed as an in-place update on the S23 Ultra. Android reported 0.11.1. About identified the game, author, device, non-development build and package. Android Back returned to the title. The arena accepted touch drags and Pulse. Pressing Home early in a run and reopening the game returned to Sanctuary. Save to Menu then returned to the title with Continue. The 32.93-second capture joins three recordings from the phone; the personal launcher is omitted between gameplay and resume.
+
+[About](../CA3/handset/movement-0.11.1/about.jpg) · [Back](../CA3/handset/movement-0.11.1/android-back.jpg) · [Arena](../CA3/handset/movement-0.11.1/arena.jpg) · [Home and return](../CA3/handset/movement-0.11.1/return-from-home.jpg) · [Saved title](../CA3/handset/movement-0.11.1/saved-title.jpg)

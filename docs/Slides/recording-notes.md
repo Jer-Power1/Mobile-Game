@@ -18,4 +18,4 @@ Rehearse in your own words. Review the final MP4 end to end for legible UI, inte
 
 ## Separate short playthrough
 
-Aim for 75–85 seconds. Open with the title and version, enter the arena, collect XP, select an upgrade and show its effect. Show Home, return, resume, save to menu, About and Android Back. Use the exact APK attached to the release. Check the exported duration and remove personal information before uploading.
+The 32.93-second signed-build handset clip is already exported as `final-playthrough.mp4`. Use it early in the narrated showcase. The [Victory screenshot](../CA3/handset/movement-0.11.1/victory.jpg) is additional evidence from another run on the same APK.

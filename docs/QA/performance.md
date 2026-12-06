@@ -49,3 +49,11 @@ The same S23 Ultra ran eight short scripted drags in the opening arena on each o
 | [0.11.1](../CA3/handset/movement-0.11.1/0.11.1-frames.csv) | 252 | 33.333 | 33.345 |
 
 Both builds presented at roughly the 30 FPS budget during these samples. The joystick revision changes thumb response; these measurements provide no evidence of a meaningful frame-pacing difference.
+
+## Balanced mode on the signed movement build
+
+On 6 December the S23 Ultra selected High device quality, a 30 FPS Balanced target and 1.00 render scale. Across ten samples from 0 to 271.2 seconds, battery temperature rose from 32.1 to 32.4 °C. Android reported thermal status 0 at every sample. The last screenshot shows Victory and a five-sigil reward. The test stopped before the five- and ten-minute checkpoints. The separate ten-minute run above used 0.10.0.
+
+Beginning around the 121.5-second sample, a capture on 0.11.1 yielded 605 frame intervals, 33.332 ms mean and 33.347 ms p99. Android reported 651,225 KiB proportional set size and 732,692 KiB resident set size in a process-memory snapshot. Those counters include allocations outside Unity. No per-frame GC or touch-to-display latency was measured in this pass.
+
+[Thermal samples](../CA3/handset/movement-0.11.1/balanced-samples.csv) · [Presentation intervals](../CA3/handset/movement-0.11.1/late-frame-intervals.csv) · [Victory on the signed build](../CA3/handset/movement-0.11.1/victory.jpg)

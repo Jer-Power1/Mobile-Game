@@ -1,20 +1,23 @@
 # Playtest feedback
 
-Jer supplied four consented sessions from three testers. One person returned for a second session (CSV data rows 2 and 3). The supplied table was repeated verbatim, so each session appears once. The first session also appears in the original workbook. The anonymised CSV preserves the eight non-identifying survey answers and omits names, student numbers, contact fields and timestamps. [Raw responses](survey-anonymous.csv)
+The Forms export contains ten distinct response IDs and ten affirmative consent answers. Eight different names were supplied, one named tester responded twice and one entry gave no name. Each CSV data row corresponds to the same numbered response in the export. The CSV contains the eight survey answers from device through consent. [Anonymised responses](survey-anonymous.csv)
 
-All four sessions reported successful installation and launch. All four answered No to crashes, freezes or other bugs. Combined ratings of movement, smoothness, difficulty and enjoyment were 3, 5, 5 and 4 out of 5. The session mean was 4.25/5. Three sessions lasted five minutes; the fourth supplied “5” without a unit. Device and OS details are self-reported. APK identifiers were not recorded, so these responses cannot certify the signed 0.11.0 build.
+All ten sessions reported successful installation and launch, and all ten reported no crashes, freezes or other bugs. The combined rating for controls, smoothness, difficulty and enjoyment averaged 3.7/5 (range 2–5). The form did not collect APK versions or separate scores for each category. It cannot establish whether a particular change improved the rating.
 
-| Finding | Development decision | What to check next |
+| Finding | Response IDs | Development decision and evidence |
 |---|---|---|
-| Movement came up in three of four sessions, covering all three people. One described oversensitivity and another described sluggish response. | The joystick now remaps travel outside the dead zone. The comments do not support a global speed increase. | Compare a small steering correction, a full-speed turn and stopping beside a gem on each phone. |
-| Two people mentioned upgrades. One wanted a stronger payoff and the other liked them. | Keep the choice system. The HUD names the chosen upgrade, the reward has an audio cue, and Orbit adds visible blades. | Ask testers to describe the effect of an upgrade before offering an explanation. |
-| One person could not tell how much health an enemy had left. | The red hit flash confirms contact. Remaining enemy health is a separate open UX issue. A warden-only health indicator is a candidate for testing because it would avoid adding a bar to every demon. | Ask players to estimate the warden’s remaining health after a hit. |
-| On a return visit one tester specifically liked the variety of enemies. | Retain the distinct melee, ranged and warden roles in the showcase. | Ask new players to identify which enemy to approach and which projectile they can destroy. |
+| Six responses raised movement. Two explicitly described sensitivity or excessive speed, while one described a sluggish response. | 1, 3, 4, 7, 8, 10 | The 0.11.1 stick revision reduces the input threshold and gives finer control near the centre. Full deflection retains full speed. The pointer tests verify that curve. A player retest is still needed to judge feel. |
+| Upgrades were liked in two sessions. A third wanted a more rewarding payoff. | 1, 2, 5 | Keep the choices and make the result visible. Orbit adds blades, and the HUD and audio announce the reward. Ask players what changed after their next selection. |
+| A player could tell they hit an enemy but wanted to know its remaining health. | 2 | The hit flash signals contact. Remaining health is an open UX issue. Test a warden health indicator before adding bars to the whole crowd. |
+| Enemy types were a highlight for one returning tester. Another liked the enemies, and a third wanted more. | 3, 5, 8 | Retain the melee, ranged and warden roles. Ask players to identify how each changes their movement before expanding the roster. |
+| Two sessions described enemies bunching together. One said this made the run drag. | 6, 9 | The current steering combines approach and separation. In a stationary trial, average close pairs fell from 15.08 to 6.82. The trial measures spacing. Whether late waves feel better needs a player retest. |
+| Installation succeeded in every reported session, including the two sessions rated 2 or 3 that mentioned crowding or excessive speed (9 and 10). | 1–10 | Preserve the install-and-launch smoke test. Track steering and crowding separately from stability so a crash-free session does not conceal a poor play experience. |
 
-The rubric asks for at least ten genuine responses. Six more sessions reach ten submissions. Seven new people would bring the distinct tester count to ten. Treat the returning tester as one person when reporting participant counts.
+The decisions above compare feedback with the current implementation. The export does not establish which APK each tester played or when they saw a particular feature. [Issue register](bugs.md) · [Control tests](test-plan.md) · [Performance evidence](performance.md)
+
 ## Movement follow-up in 0.11.1
 
-Three of the four recorded sessions raised movement, with comments ranging from oversensitivity to a sluggish response. The revision starts reading a drag without waiting for Unity's extra UI drag threshold. It moves the stick's input threshold from 10% to 5.5% of its radius, then uses a gentler curve for fine positioning. At half travel the requested speed is about 36% of maximum. A full drag still delivers full speed. If the thumb goes past the rim, the base follows the excess motion, reducing the distance needed to steer back. The physics step reads the current stick value directly.
+Three of the first four sessions raised movement, with comments ranging from oversensitivity to a sluggish response. The revision starts reading a drag without waiting for Unity's extra UI drag threshold. It moves the stick's input threshold from 10% to 5.5% of its radius, then uses a gentler curve for fine positioning. At half travel the requested speed is about 36% of maximum. A full drag still delivers full speed. If the thumb goes past the rim, the base follows the excess motion, reducing the distance needed to steer back. The physics step reads the current stick value directly.
 
 ### Design hypotheses for the next playtest
 

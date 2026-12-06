@@ -1,19 +1,21 @@
 # Arcane Survivor — Store Asset Checklist
 
 ## App Icon
-- [ ] 512 × 512 px
-- [ ] 32-bit PNG
-- [ ] Alpha channel permitted
-- [ ] File size no greater than 1024 KB
-- [ ] Clearly readable at small sizes
-- [ ] Uses final or submission-ready Arcane Survivor branding
+- [x] 512 × 512 px
+- [x] 32-bit PNG
+- [x] Alpha channel permitted
+- [x] File size no greater than 1024 KB
+- [x] Clearly readable at small sizes
+- [x] Uses final or submission-ready Arcane Survivor branding
 
 ## Feature Graphic
-- [ ] 1024 × 500 px
-- [ ] JPEG or 24-bit PNG
-- [ ] No alpha channel
-- [ ] Includes Arcane Survivor branding/title
-- [ ] Avoids important text close to the edges
+- [x] 1024 × 500 px
+- [x] JPEG or 24-bit PNG
+- [x] No alpha channel
+- [x] Includes Arcane Survivor branding/title
+- [x] Avoids important text close to the edges
+
+[Finished listing icon](../CA3/store/arcane-survivor-icon.png) · [Finished feature graphic](../CA3/store/arcane-survivor-feature.png)
 
 ## Screenshot Plan
 Planned screenshots should show the game running on the target Android device in landscape.

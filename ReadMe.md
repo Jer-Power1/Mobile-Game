@@ -47,7 +47,7 @@ Passive choices include Might, Haste and Swift Boots. The knight and demons use 
 | Package name | `com.jer.rogue` |
 | Original test device | Samsung Galaxy S23 Ultra |
 
-**Build identity.** The current project settings specify version 0.11.1 and Android version code 13. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
+**Build identity.** The current project settings specify version 0.11.2 and Android version code 14. The archived CA2 playtest APK reports 0.1.0, code 1, minimum API 26, target API 36 and debuggable enabled. The [revised Android playtest and corrected CA2 evidence ZIP](https://github.com/Jer-Power1/Mobile-Game/releases/tag/ca3-playtest-2026-12-01) include the post-assessment changes. The playtest uses a separate package ID and a local Android test certificate.
 
 On Android the game selects Low, Mid or High at launch, using reported system memory. Pause > Settings lets you cycle through Auto, Low, Mid and High. Balanced targets 30 FPS. High FPS targets 60 FPS on Mid and High and caps render scale at 0.8. Low retains its 30 FPS target. The selected mode persists across restarts. Actual frame rate depends on device and workload.
 
@@ -119,3 +119,7 @@ ChatGPT was used as a **development assistant** to help draft, debug and revise 
 ## Security
 
 Never commit `.keystore`, `.jks`, signing passwords or Unity-generated `*_BackUpThisFolder_ButDontShipItWithYourGame/` directories. Store the **new** Android release key securely outside the repository with a backed-up copy.
+
+## Android launcher and listing artwork
+
+The Android launcher uses the game’s blue XP gem over the Pulse rings and displays the title Arcane Survivor. The [512 × 512 listing icon](docs/CA3/store/arcane-survivor-icon.png) and [1024 × 500 feature graphic](docs/CA3/store/arcane-survivor-feature.png) are included for publication readiness.
